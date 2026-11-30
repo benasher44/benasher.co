@@ -464,14 +464,16 @@ body > main {
 }
 
 /* one continuous hairline across the gutter and the list, so each year reads
-   as a ruled band rather than two disconnected stubs */
+   as a ruled band rather than two disconnected stubs. Mixed in oklch, not
+   srgb: at equal srgb percentages rust lands much heavier than teal, which
+   gave the years a hierarchy they don't have. */
 .year::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  border-top: 1px solid color-mix(in srgb, var(--hue) 50%, var(--site-hairline-strong));
+  border-top: 1px solid color-mix(in oklch, var(--hue) 38%, var(--site-hairline-strong));
 }
 
 /* the year is the band's only display type: it carries the hue, and at this
