@@ -27,6 +27,9 @@ export const CONTENT_TYPES = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  // @fontsource ships .woff alongside .woff2 for older engines; the static
+  // IBM Plex Mono package emits both, and an unmapped extension aborts the sync
+  '.woff': 'font/woff',
 };
 
 export function* enumerateSiteFiles(dir) {
