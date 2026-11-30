@@ -398,12 +398,30 @@ body > main {
   padding-top: 0;
 }
 
+/* ——— greeting ——— */
+/* A welcome, not a tagline: the earlier versions failed because they made a
+   claim about the site. This one only says hello. */
+.welcome {
+  margin: 0;
+  padding: 2.4rem 0 0;
+  font-family: var(--site-font-serif);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  color: var(--site-text);
+  font-variation-settings:
+    'opsz' 60,
+    'SOFT' 30,
+    'WONK' 1;
+}
+
 /* ——— index meta ——— */
-/* The page has no masthead: this one mono line is all the framing there is,
-   and it only states the count and the span. */
+/* The greeting is all the framing there is; this line only states the count
+   and the span. */
 .index-meta {
   margin: 0;
-  padding: 1.9rem 0 0;
+  padding: 0.9rem 0 0;
   font-family: var(--site-font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.09em;
@@ -937,6 +955,11 @@ body > footer a:hover {
     padding: 0 0 0.5rem;
     border-top: 0;
     font-size: 1.1rem;
+  }
+
+  .welcome {
+    padding-top: 1.8rem;
+    font-size: 1.55rem;
   }
 
   .row {

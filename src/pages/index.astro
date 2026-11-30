@@ -1,7 +1,8 @@
 ---
-// Homepage: no masthead. The page opens on the index itself — a count, a span,
-// then every post as a ruled row grouped by year (newest first). Nothing at
-// the top describes the site or the person writing it.
+// Homepage: a greeting, then the index itself — a count, a span, then every
+// post as a ruled row grouped by year (newest first). The line is a welcome,
+// not a claim about the site or the person writing it; every earlier attempt
+// at a tagline read as a posture, which is why this one just says hello.
 // Post URLs are /<slug>/ derived from content-collection filenames
 // (see the benasher-co skill invariant — never title-slugify).
 import Base from '../layouts/Base.astro';
@@ -20,7 +21,7 @@ const grouped = years.map((year) => ({
 ---
 
 <Base pageTitle="Blog" path="/" type="website">
-  <h1 class="sr-only">Posts</h1>
+  <h1 class="welcome">Welcome to my blog.</h1>
 
   <p class="index-meta">
     {posts.length} posts · {years[years.length - 1]}–{years[0]}
