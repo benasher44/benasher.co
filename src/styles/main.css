@@ -110,6 +110,10 @@
   --site-secondary: #43443e;
   --site-muted: #6b6a62;
   --site-accent: #0d6e5f;
+  /* the masthead band: one committed colour for the page, carried by the
+     greeting and the count line, with cream reversed out of it */
+  --site-band: #5d3a56;
+  --site-band-text: #fdfcf8;
   /* one hue per year band, cycled every four; the index reads as tabbed
      dividers rather than a grey list. Kept in one family so they don't fight. */
   --year-hue-1: #0d6e5f;
@@ -179,6 +183,10 @@
   --site-secondary: #b3b0a5;
   --site-muted: #8b8a80;
   --site-accent: #4fc2ae;
+  /* lifted so the band still reads as a colour against a near-black page
+     rather than merging into it */
+  --site-band: #6b4763;
+  --site-band-text: #fdfcf8;
   --year-hue-1: #4fc2ae;
   --year-hue-2: #d98a5f;
   --year-hue-3: #c0a93f;
@@ -398,18 +406,23 @@ body > main {
   padding-top: 0;
 }
 
-/* ——— greeting ——— */
-/* A welcome, not a tagline: the earlier versions failed because they made a
-   claim about the site. This one only says hello. */
+/* ——— masthead band ——— */
+/* One committed colour for the page: a full-bleed band carrying the greeting
+   and the count. The band is painted with an oversized box-shadow clipped to
+   the viewport so it bleeds edge to edge without a wrapper element and
+   without touching layout or scroll width. */
 .welcome {
   margin: 0;
-  padding: 2.4rem 0 0;
+  padding: 2.2rem 0 0.55rem;
   font-family: var(--site-font-serif);
   font-size: 1.9rem;
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.018em;
-  color: var(--site-text);
+  color: var(--site-band-text);
+  background: var(--site-band);
+  box-shadow: 0 0 0 100vmax var(--site-band);
+  clip-path: inset(0 -100vmax);
   font-variation-settings:
     'opsz' 60,
     'SOFT' 30,
@@ -417,20 +430,24 @@ body > main {
 }
 
 /* ——— index meta ——— */
-/* The greeting is all the framing there is; this line only states the count
-   and the span. */
+/* Continues the band, and only states the count and the span. The text is
+   mixed rather than made transparent: fading the element would fade its own
+   background and leave a lighter patch in the band. 78% keeps it at 5.6:1. */
 .index-meta {
   margin: 0;
-  padding: 0.9rem 0 0;
+  padding: 0.5rem 0 1.75rem;
   font-family: var(--site-font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--site-muted);
+  color: color-mix(in srgb, var(--site-band-text) 78%, var(--site-band));
+  background: var(--site-band);
+  box-shadow: 0 0 0 100vmax var(--site-band);
+  clip-path: inset(0 -100vmax);
 }
 
 .index-meta + .year {
-  margin-top: 1.3rem;
+  margin-top: 1.7rem;
 }
 
 /* ——— post index ——— */
@@ -960,8 +977,12 @@ body > footer a:hover {
   }
 
   .welcome {
-    padding-top: 1.8rem;
+    padding: 1.7rem 0 0.5rem;
     font-size: 1.55rem;
+  }
+
+  .index-meta {
+    padding-bottom: 1.4rem;
   }
 
   .row {
