@@ -407,13 +407,15 @@ body > main {
 }
 
 /* ——— masthead band ——— */
-/* One committed colour for the page: a full-bleed band carrying the greeting
-   and the count. The band is painted with an oversized box-shadow clipped to
-   the viewport so it bleeds edge to edge without a wrapper element and
-   without touching layout or scroll width. */
+/* One committed colour for the page: a band carrying the greeting and the
+   count. It bleeds to the page frame rather than the viewport — the frame is
+   a fixed hairline at z-index 5, so a band that runs past it gets sliced by
+   it. The bleed is derived from the frame inset, which means it lands exactly
+   on the frame's inner edge at every width and never overflows the viewport. */
 .welcome {
-  margin: 0;
-  padding: 2.2rem 0 0.55rem;
+  --band-pad: calc(50vw - 50% - var(--site-frame-inset) - 1px);
+  margin: 0 calc(var(--band-pad) * -1);
+  padding: 2.2rem var(--band-pad) 0.55rem;
   font-family: var(--site-font-serif);
   font-size: 1.9rem;
   font-weight: 400;
@@ -421,8 +423,6 @@ body > main {
   letter-spacing: -0.018em;
   color: var(--site-band-text);
   background: var(--site-band);
-  box-shadow: 0 0 0 100vmax var(--site-band);
-  clip-path: inset(0 -100vmax);
   font-variation-settings:
     'opsz' 60,
     'SOFT' 30,
@@ -431,19 +431,18 @@ body > main {
 
 /* ——— index meta ——— */
 /* Continues the band, and only states the count and the span. The text is
-   mixed rather than made transparent: fading the element would fade its own
-   background and leave a lighter patch in the band. 78% keeps it at 5.6:1. */
+   mixed toward the band rather than faded: fading the element would lighten
+   the band behind it. 78% keeps it at 5.6:1. */
 .index-meta {
-  margin: 0;
-  padding: 0.5rem 0 1.75rem;
+  --band-pad: calc(50vw - 50% - var(--site-frame-inset) - 1px);
+  margin: 0 calc(var(--band-pad) * -1);
+  padding: 0.5rem var(--band-pad) 1.75rem;
   font-family: var(--site-font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--site-band-text) 78%, var(--site-band));
   background: var(--site-band);
-  box-shadow: 0 0 0 100vmax var(--site-band);
-  clip-path: inset(0 -100vmax);
 }
 
 .index-meta + .year {
@@ -977,12 +976,12 @@ body > footer a:hover {
   }
 
   .welcome {
-    padding: 1.7rem 0 0.5rem;
+    padding-block: 1.7rem 0.5rem;
     font-size: 1.55rem;
   }
 
   .index-meta {
-    padding-bottom: 1.4rem;
+    padding-block: 0.4rem 1.4rem;
   }
 
   .row {
