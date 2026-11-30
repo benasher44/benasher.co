@@ -506,7 +506,10 @@ body > main {
   letter-spacing: -0.01em;
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--hue);
-  padding-top: 0.5rem;
+  /* matched to the first row's title: the year box and the title box are the
+     same height, so equal tops give equal baselines. Without it the year sits
+     ~15px high and reads as accidentally offset from the row it labels. */
+  padding-top: 1.45rem;
 }
 
 .year ul {
