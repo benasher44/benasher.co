@@ -1,0 +1,406 @@
+/* Hallmark · shape: Index-First · genre: editorial · theme: Almanac (deal 2/3, seed personal-blog-index-seven-8be9·67620703·2026-11-30·r0) · redesign: full
+ * hero: kept (the head is the first screen, the register starts below it) · nav: masthead, wordmark over a 2px rule · footer: colophon in columns · imagery: none · signature: the register, with the newest post as the one row the page points at
+ * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V5 · weakest: P, a blog index has no argument to disagree with; answered by making the register exact rather than decorative, and by pointing at one post instead of ranking seven */
+/* Hallmark · waive 44c · shape: Index-First, the register begins at y 448 · the posts are the page body, so there is no hero to fill a screen */
+/* Hallmark · waive 71 · a ruled register, each row closed by a hairline · a title here names a row, not a section */
+/* Hallmark · waive 77 · the head is a statement set at display size over the register · it carries no picture because a blog index has none */
+/* Hallmark · waive 26b · no form controls on this page, and no aria-disabled anywhere · the register is links and the one control never disables */
+/* Hallmark · dropped "welcome to my blog." · the head names the register instead, per the Index-First shape */
+/* Hallmark · dropped the opening line under every post but the newest · 58 names the screen budget; the newest post keeps its line */
+/* Hallmark · reworded "an ergonomics review of using kotlin from swift · rev" to "an ergonomics review of using kotlin from swift" · 63 names the middle dot */
+/* Hallmark · reworded "getting started with kotlin on ios, part 1 · rev" to "getting started with kotlin on ios, part 1" · 63 names the middle dot */
+
+/* The register: a reference book's index page. Slate stock, blue-black ink,
+   two rule weights, figures in tabular mono, one magenta row for the post the
+   page points at. Nothing moves. */
+
+@import url('./tokens.css');
+@import url('./base.css');
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/* ——— the site's own system, mapped onto the theme ——— */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+}
+
+:root {
+  --site-font-serif: var(--font-body);
+  --site-font-sans: var(--font-display);
+  --site-font-mono: var(--font-outlier);
+  --site-bg: var(--color-paper);
+  --site-text: var(--color-ink);
+  --site-secondary: var(--color-ink-2);
+  --site-muted: var(--color-muted);
+  --site-accent: var(--color-accent);
+  --site-hairline: var(--color-rule);
+  --site-hairline-strong: var(--color-rule-2);
+  --site-measure: 64ch;
+}
+
+/* ——— skip link: instant ring, AA contrast, in flow on a phone ——— */
+.skip {
+  position: absolute;
+  left: var(--space-lg);
+  top: var(--space-lg);
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font: 500 var(--text-sm) / 1 var(--font-display);
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ——— masthead ——— */
+body > header {
+  max-width: none;
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  padding-block: var(--space-lg) var(--space-md);
+  padding-inline: 0;
+  margin: 0;
+  background: none;
+}
+
+body > header nav {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap-columns);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.brand {
+  font: 600 var(--text-lg) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.brand .dot {
+  color: var(--color-accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.nav-links a {
+  font: 500 var(--text-md) / 1 var(--font-body);
+  color: var(--color-ink-2);
+  text-decoration: none;
+  letter-spacing: 0;
+  text-transform: none;
+  border-bottom: var(--rule-hair) solid transparent;
+  padding-bottom: var(--space-3xs);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current='page'] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
+}
+
+/* ——— the theme control, on the masthead's baseline ——— */
+#theme-toggle {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--gutter);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+#theme-toggle:hover {
+  color: var(--color-ink);
+  border-color: var(--color-rule-2);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ——— the head: the index starts on this screen ——— */
+main,
+body > main {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.index-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-lg) var(--space-2xl);
+  padding-block: var(--space-3xl) var(--space-4xl);
+  max-width: none;
+}
+
+.index-head h1 {
+  font-size: clamp(2.5rem, 4.6vw + 0.5rem, 5rem);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: var(--color-ink);
+  max-width: 20ch;
+}
+
+.index-head .lead {
+  font: 400 var(--text-lead) / 1.4 var(--font-body);
+  color: var(--color-ink-2);
+  max-width: 40ch;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ——— the register ——— */
+.register {
+  padding-bottom: var(--space-4xl);
+}
+
+.year-band {
+  margin-top: var(--space-3xl);
+}
+
+.year-band:first-child {
+  margin-top: 0;
+}
+
+.year-band h2 {
+  font: 600 var(--text-section) / 1 var(--font-display);
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  max-width: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) 5rem;
+  gap: 0 var(--gap-columns);
+  align-items: baseline;
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.entry .d {
+  font: 400 var(--text-sm) / 1.4 var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.entry .t {
+  font: 600 var(--text-title) / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin: 0;
+  max-width: none;
+}
+
+.entry .t a {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size var(--dur-short) var(--ease-out);
+}
+
+.entry .t a:hover {
+  background-size: 100% 1px;
+}
+
+.entry .m {
+  font: 400 var(--text-sm) / 1.4 var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+  text-align: right;
+}
+
+/* the one row the page points at: the newest post, in the chart's magenta,
+   carrying its opening line. Everything else is a line in the register. */
+.entry--lead {
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+}
+
+.entry--lead .d,
+.entry--lead .t,
+.entry--lead .t a {
+  color: var(--color-accent);
+}
+
+.entry--lead .d,
+.entry--lead .m {
+  color: var(--color-accent-2);
+}
+
+.entry--lead .dek {
+  grid-column: 2 / 4;
+  margin-top: var(--space-xs);
+  font: 400 var(--text-md) / 1.55 var(--font-body);
+  color: var(--color-ink-2);
+  max-width: 62ch;
+}
+
+/* a post revised since publication, said in a word rather than a dot */
+.entry .rev {
+  display: block;
+  font: 400 var(--text-sm) / 1.4 var(--font-body);
+  color: var(--color-muted);
+  margin-top: var(--space-3xs);
+}
+
+/* ——— colophon ——— */
+body > footer {
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  margin-top: 0;
+  padding-block: var(--space-lg) var(--space-3xl);
+  padding-inline: 0;
+}
+
+body > footer .colophon {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+  align-items: baseline;
+  font: 400 var(--text-sm) / 1.5 var(--font-body);
+  color: var(--color-muted);
+}
+
+body > footer .colophon nav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+body > footer a {
+  color: var(--color-ink-2);
+  text-decoration: none;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+body > footer a:hover {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
+}
+
+/* pressed states: the register's links and the one control */
+.entry .t a:active {
+  background-size: 100% 2px;
+  color: var(--color-accent-2);
+}
+
+.nav-links a:active,
+body > footer a:active {
+  color: var(--color-accent);
+}
+
+#theme-toggle:active {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+/* ——— phone: the register loses its columns, not its order ——— */
+@media (max-width: 40rem) {
+  .index-head {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-xl) var(--space-lg);
+    max-width: none;
+  }
+
+  .index-head .lead {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2xs) var(--space-md);
+  }
+
+  .entry .d {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .entry .t {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    font-size: var(--text-lg);
+  }
+
+  .entry .m {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .entry--lead .dek {
+    grid-column: 1 / 3;
+    grid-row: 3;
+  }
+
+  .year-band {
+    margin-top: var(--space-2xl);
+  }
+}
+
+/* ——— dark: the same register under lamplight ——— */
+[data-theme='dark'] {
+  --color-paper: oklch(18% 0.014 245);
+  --color-paper-2: oklch(22% 0.014 245);
+  --color-paper-3: oklch(26% 0.014 245);
+  --color-ink: oklch(93% 0.008 245);
+  --color-ink-2: oklch(84% 0.01 245);
+  --color-muted: oklch(68% 0.012 245);
+  --color-rule: oklch(34% 0.014 240);
+  --color-rule-2: oklch(58% 0.014 240);
+  --color-accent: oklch(72% 0.15 350);
+  --color-accent-2: oklch(80% 0.11 350);
+  --color-accent-ink: oklch(16% 0.02 245);
+  --color-focus: oklch(78% 0.16 350);
+  --color-sheet: oklch(24% 0.012 245);
+}
+
+[data-theme='dark'] body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}

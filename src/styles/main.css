@@ -11,66 +11,11 @@
  * attribute (set before paint by the snippet in Base.astro) wins.
  */
 
-/* ——— fonts (self-hosted, content-hashed by astro) ——— */
-@import '@fontsource-variable/inter';
-/* fraunces ships one file per axis combination. The "full" face carries
-   wght + opsz + SOFT + WONK: the design leans on opsz (display vs text
-   optical sizing) and WONK (the wonky display alternates) for headings,
-   so the wght-only face is not enough. Cost: 121 KB latin vs 37 KB for
-   wght-only, immutable-cached. */
-@import '@fontsource-variable/fraunces/full.css';
-@import '@fontsource-variable/fraunces/wght-italic.css';
-@import '@fontsource-variable/jetbrains-mono';
-
-/* metric-matched fallback faces — the swap-period font sits second in each
-   stack so text renders at the webfont's metrics while it loads: no reflow
-   (width via size-adjust, baseline via ascent/descent/line-gap overrides).
-   Values computed from the shipped latin woff2s' hhea/hmtx against the local
-   fallbacks (Arial / Georgia / Menlo), @next/font's formula: size-adjust =
-   avgWidth ratio; overrides = main metric/upm divided by the size-adjust
-   ratio; descent-override is the descent magnitude (spec caps it at [0,∞]).
-   Caveat: the Fraunces figures were measured at the face's default optical
-   size, so at large opsz settings (headings) the fallback is approximate.
-   It only affects the swap window, never loaded-font rendering. */
-@font-face {
-  font-family: 'Inter Fallback';
-  font-style: normal;
-  src: local('Arial'), local('Helvetica');
-  size-adjust: 108.66%;
-  ascent-override: 89.15%;
-  descent-override: 22.2%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Fraunces Fallback';
-  font-style: normal;
-  src: local('Georgia');
-  size-adjust: 118.82%;
-  ascent-override: 82.31%;
-  descent-override: 21.46%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Fraunces Fallback';
-  font-style: italic;
-  src: local('Georgia Italic'), local('Georgia');
-  size-adjust: 114.92%;
-  ascent-override: 85.1%;
-  descent-override: 22.19%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'JetBrains Mono Fallback';
-  font-style: normal;
-  src: local('Menlo'), local('Consolas'), local('DejaVu Sans Mono');
-  size-adjust: 99.66%;
-  ascent-override: 102.35%;
-  descent-override: 30.1%;
-  line-gap-override: 0%;
-}
+/* ——— fonts ———
+   The type system is Almanac's (almanac.css): Hanken Grotesk for structure,
+   Newsreader for prose, IBM Plex Mono for figures. This file carries no font
+   imports of its own — the old Fraunces/Inter/JetBrains stack is gone, and
+   with it the metric-matched fallback faces that were computed for them. */
 
 /* pico is imported as sass in src/styles/pico-trim.scss (imported by
    Base.astro ahead of this file) so the build compiles only the modules we
@@ -88,12 +33,9 @@
 }
 
 :root {
-  --site-font-sans:
-    'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --site-font-serif: 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif;
-  --site-font-mono:
-    'JetBrains Mono Variable', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo,
-    monospace;
+  --site-font-sans: var(--font-display);
+  --site-font-serif: var(--font-body);
+  --site-font-mono: var(--font-outlier);
 
   /* layout: the notebook gutter and the page frame inset */
   --site-gutter: 104px;
@@ -243,7 +185,7 @@ body > main,
 body > footer {
   max-width: var(--site-shell);
   margin-inline: auto;
-  padding-inline: 40px;
+  padding-inline: var(--space-xl);
 }
 
 /* the frame: a hairline drawn inside the viewport, purely decorative */
@@ -290,8 +232,8 @@ pre {
   left: -9999px;
   top: 0;
   background: var(--site-accent);
-  color: #fff;
-  padding: 0.5rem 1rem;
+  color: var(--color-paper);
+  padding: var(--space-xs) var(--space-md);
   z-index: 30;
 }
 
@@ -304,7 +246,7 @@ body > header nav {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--space-lg);
   /* right padding reserves corner space for the floating theme toggle */
   padding: 2.6rem 3.4rem 0.85rem 0;
   border-bottom: 1px solid var(--site-hairline-strong);
@@ -329,7 +271,7 @@ body > header nav {
 
 .nav-links {
   display: flex;
-  gap: 1.5rem;
+  gap: var(--space-lg);
   align-items: baseline;
 }
 
@@ -337,7 +279,7 @@ body > header nav {
   font-family: var(--site-font-mono);
   font-weight: 400;
   font-size: 0.8rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--site-muted);
   text-decoration: none;
   padding: 0;
@@ -436,11 +378,11 @@ body > main {
 .index-meta {
   --band-pad: calc(50vw - 50% - var(--site-frame-inset) - 1px);
   margin: 0 calc(var(--band-pad) * -1);
-  padding: 0.5rem var(--band-pad) 1.75rem;
+  padding: var(--space-xs) var(--band-pad) var(--space-lg);
   font-family: var(--site-font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: color-mix(in srgb, var(--site-band-text) 78%, var(--site-band));
   background: var(--site-band);
 }
@@ -532,7 +474,7 @@ body > main {
   grid-template-columns: 78px minmax(0, 1fr) 92px;
   gap: 0 1.25rem;
   align-items: baseline;
-  padding: 1.05rem 0 1rem;
+  padding: var(--space-md) 0 var(--space-md);
   text-decoration: none;
 }
 
@@ -578,7 +520,7 @@ body > main {
   font-family: var(--site-font-mono);
   font-size: 0.66rem;
   line-height: 1.5;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--site-muted);
   text-align: right;
 }
@@ -627,9 +569,9 @@ body > main > article > header {
   font-family: var(--site-font-mono);
   font-size: 0.63rem;
   line-height: 1.7;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--site-muted);
-  padding-top: 0.75rem;
+  padding-top: var(--space-sm);
 }
 
 .gutter-meta time,
@@ -740,7 +682,7 @@ body > main > article > header {
 }
 
 .prose li {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-xs);
 }
 
 .prose blockquote {
@@ -772,7 +714,7 @@ body > main > article > header {
   padding: 1.1rem 1.25rem;
   border-radius: 0;
   border-left: 2px solid var(--site-accent);
-  margin: 0 0 1.5rem;
+  margin: 0 0 var(--space-lg);
 }
 
 /* token colors: shiki emits --shiki-dark custom props (defaultColor:false),
@@ -789,8 +731,8 @@ pre[data-language]::before {
   right: 0;
   font-size: 0.66rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   padding: 0.28rem 0.65rem;
   border-bottom-left-radius: 0;
   background: color-mix(in srgb, var(--site-accent) 16%, transparent);
@@ -817,10 +759,10 @@ pre[data-language]::before {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-md);
   font-family: var(--site-font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--site-muted);
 }
 
@@ -835,7 +777,7 @@ pre[data-language]::before {
   display: inline-block;
   font-family: var(--site-font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   line-height: 1;
   padding: 0.55rem 0.8rem;
   border-radius: 0;
@@ -916,11 +858,11 @@ body > footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+  gap: var(--space-xs) var(--space-xl);
   font-family: var(--site-font-mono);
   font-size: 0.7rem;
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--site-muted);
 }
 
@@ -945,7 +887,7 @@ body > footer a:hover {
   body > header,
   body > main,
   body > footer {
-    padding-inline: 22px;
+    padding-inline: var(--space-lg);
   }
 
   .frame {
@@ -964,7 +906,7 @@ body > footer a:hover {
   }
 
   .index-meta {
-    padding-top: 1.5rem;
+    padding-top: var(--space-lg);
   }
 
   .year {
@@ -973,13 +915,13 @@ body > footer a:hover {
   }
 
   .year .y {
-    padding: 0 0 0.5rem;
+    padding: 0 0 var(--space-xs);
     border-top: 0;
     font-size: 1.1rem;
   }
 
   .welcome {
-    padding-block: 1.7rem 0.5rem;
+    padding-block: var(--space-lg) var(--space-xs);
     font-size: 1.55rem;
   }
 
@@ -989,7 +931,7 @@ body > footer a:hover {
 
   .row {
     grid-template-columns: 64px minmax(0, 1fr);
-    gap: 0 1rem;
+    gap: 0 var(--space-md);
   }
 
   .row .m {
@@ -1016,7 +958,7 @@ body > footer a:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 0 0.9rem;
-    padding: 0 0 1rem;
+    padding: 0 0 var(--space-md);
     border-bottom: 1px solid var(--site-hairline);
     margin-bottom: 1.2rem;
   }

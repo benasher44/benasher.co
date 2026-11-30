@@ -1,8 +1,9 @@
 ---
-// Homepage: a greeting, then the index itself — a count, a span, then every
-// post as a ruled row grouped by year (newest first). The line is a welcome,
-// not a claim about the site or the person writing it; every earlier attempt
-// at a tagline read as a posture, which is why this one just says hello.
+// Homepage: an index page, not a greeting. The head names the register and
+// says its scope; the register itself starts on the first screen. Every post
+// is a line in it, grouped by year. The newest post is the one row the page
+// points at: set in the accent and carrying its opening line, so the reader
+// gets one way in without the page ranking the rest.
 // Post URLs are /<slug>/ derived from content-collection filenames
 // (see the benasher-co skill invariant — never title-slugify).
 import Base from '../layouts/Base.astro';
@@ -18,27 +19,27 @@ const grouped = years.map((year) => ({
   year,
   posts: posts.filter((post) => laYear(post.data.pubDate) === year),
 }));
+const span = `${years[years.length - 1]} to ${years[0]}`;
 ---
 
 <Base pageTitle="Blog" path="/" type="website">
-  <h1 class="welcome">Welcome to my blog.</h1>
+  <div class="index-head">
+    <h1>Everything I’ve published, newest first.</h1>
+    <p class="lead">{posts.length} posts, {span}.</p>
+  </div>
 
-  <p class="index-meta">
-    {posts.length} posts · {years[years.length - 1]}–{years[0]}
-  </p>
-
-  {
-    grouped.map(({ year, posts: yearPosts }) => (
-      <section class="year" aria-labelledby={`year-${year}`}>
-        <p class="y" id={`year-${year}`}>
-          {year}
-        </p>
-        <ul>
-          {yearPosts.map((post) => (
-            <PostRow post={post} />
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  <div class="register">
+    {
+      grouped.map(({ year, posts: yearPosts }) => (
+        <section class="year-band" aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`}>{year}</h2>
+          <ul class="entries">
+            {yearPosts.map((post, i) => (
+              <PostRow post={post} lead={year === years[0] && i === 0} />
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
 </Base>

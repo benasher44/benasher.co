@@ -1285,6 +1285,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/hanken-grotesk@npm:^5.3.0":
+  version: 5.3.0
+  resolution: "@fontsource-variable/hanken-grotesk@npm:5.3.0"
+  checksum: 10c0/b513e1fe799b66ed77b4c71433a82be47031b3eb9cc947bd9ca471532ba7bc924149c194dcafc1ffc6cb12316a177e16a93e9f25d514842314e27ae4bde77647
+  languageName: node
+  linkType: hard
+
 "@fontsource-variable/inter@npm:^5.3.0":
   version: 5.3.0
   resolution: "@fontsource-variable/inter@npm:5.3.0"
@@ -1296,6 +1303,20 @@ __metadata:
   version: 5.3.0
   resolution: "@fontsource-variable/jetbrains-mono@npm:5.3.0"
   checksum: 10c0/ba983321b530a56696b12390a377c79a962376a33359eeda37c9a2141450802e0b630e6c232d90aab0281179e623d01c77d1bc8059ce595fe865fbc6d6022ffb
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/newsreader@npm:^5.3.0":
+  version: 5.3.0
+  resolution: "@fontsource-variable/newsreader@npm:5.3.0"
+  checksum: 10c0/e0e7131141e8de6ddd82d45b401af22f9a4c737bd3f633eab150430751d99d8b00a37bf1cb319fabdc4acada311e3f7d76a7ce44a6910fb0828a17c37f9187de
+  languageName: node
+  linkType: hard
+
+"@fontsource/ibm-plex-mono@npm:^5.3.0":
+  version: 5.3.0
+  resolution: "@fontsource/ibm-plex-mono@npm:5.3.0"
+  checksum: 10c0/4aaf5a3c9efc7c32de4fa46ff3187ac63720904beab825f331ac01800038899761da23270f09d3fb5cff22f7cdc366904834854e2107229ad60833bba71c223d
   languageName: node
   linkType: hard
 
@@ -4278,8 +4299,11 @@ __metadata:
     "@aws-sdk/client-cloudfront": "npm:^3.1159.0"
     "@aws-sdk/client-s3": "npm:^3.1159.0"
     "@fontsource-variable/fraunces": "npm:^5.3.0"
+    "@fontsource-variable/hanken-grotesk": "npm:^5.3.0"
     "@fontsource-variable/inter": "npm:^5.3.0"
     "@fontsource-variable/jetbrains-mono": "npm:^5.3.0"
+    "@fontsource-variable/newsreader": "npm:^5.3.0"
+    "@fontsource/ibm-plex-mono": "npm:^5.3.0"
     "@picocss/pico": "npm:^2.1.1"
     "@types/node": "npm:^24"
     astro: "npm:^7.4.7"
