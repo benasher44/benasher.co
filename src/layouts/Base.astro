@@ -6,8 +6,9 @@ import '../styles/pico-trim.scss';
 import '../styles/main.css';
 import '../styles/almanac.css';
 import Seo from '../components/Seo.astro';
+import FooterNav from '../components/FooterNav.astro';
 import { formatShortDate } from '../lib/dates';
-import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME, MASTODON_URL, REPO_URL } from '../lib/site';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 
 // The latin woff2 files the browser actually downloads for this site's
 // content (unicode-range picks exactly these). Fonts are only discovered
@@ -150,12 +151,8 @@ const now = new Date(); // build time
     </main>
     <footer>
       <div class="colophon">
-        <p>© {now.getFullYear()} <a rel="me" href={MASTODON_URL}>{SITE_AUTHOR}</a></p>
-        <nav aria-label="Elsewhere">
-          <a href={REPO_URL}>Source</a>
-          <a href="/feed.xml">RSS</a>
-          <a href="/about/">About</a>
-        </nav>
+        <p>© {now.getFullYear()} {SITE_AUTHOR}</p>
+        <FooterNav />
         <p>Last updated {formatShortDate(now)}.</p>
       </div>
     </footer>

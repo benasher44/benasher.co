@@ -100,7 +100,50 @@ body > footer .colophon a {
   text-underline-offset: 3px;
 }
 
+/* footer social icons: the glyph is the whole link, so the target is the
+   icon's own box (16px + 0.3rem padding) rather than a line of text, and the
+   underline rules above have nothing to underline. */
+body > footer .colophon nav {
+  gap: 0.5rem;
+  align-items: center;
+  /* an icon-only flex box has no text baseline to sit on: centred on the
+     line box the glyphs land on the baseline (measured 0.2px off) and read
+     3.9px low, so they are lifted to the cap-height centre instead */
+  align-self: center;
+  transform: translateY(-4px);
+  /* the links carry padding for the tap target; pull the row back so the
+     first glyph sits on the column edge with the text above it */
+  margin-inline: -0.3rem;
+}
+
+body > footer .colophon nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  min-width: 25px;
+  min-height: 25px;
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+body > footer .colophon nav svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: currentColor;
+}
+
+body > footer .colophon nav a:hover svg {
+  fill: var(--rd-accent);
+}
+
 @media (max-width: 44rem) {
+  /* the two text blocks fit on one line; the icon row is short enough that
+     leaving it in the middle strands it between them, so it drops below */
+  body > footer .colophon nav {
+    order: 3;
+  }
   body > header nav,
   body > footer .colophon {
     padding-inline: var(--rd-gutter);
