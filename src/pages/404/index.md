@@ -1,7 +1,11 @@
 ---
-layout: ../../layouts/Page.astro
-title: 404
+layout: ../../layouts/ProseReading.astro
+title: Page not found
+meta: '404'
 showTitle: false
+fill: true
 ---
 
-# Oh no! That url doesn't exist
+# This page doesn't exist.
+
+The link may be out of date, or the page moved. Everything I've written is listed on the [index](/).

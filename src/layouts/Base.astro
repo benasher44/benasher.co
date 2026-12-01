@@ -38,6 +38,8 @@ interface Props {
    * there cost 57KB of a 126KB page to render nothing.
    */
   preloadSerif?: boolean;
+  /** short pages: make the body a column so the colophon sits at the window bottom */
+  fillBody?: boolean;
 }
 
 const {
@@ -49,6 +51,7 @@ const {
   preloadMono = false,
   preloadSerifItalic = false,
   preloadSerif = true,
+  fillBody = false,
 } = Astro.props;
 
 const nav = [
@@ -106,7 +109,7 @@ const now = new Date(); // build time
       }
     </script>
   </head>
-  <body>
+  <body class:list={[fillBody && 'fill']}>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <nav aria-label="Main">

@@ -122,6 +122,33 @@ body > footer .colophon a {
   font-weight: 400;
 }
 
+/* prose pages carry no post furniture, so they need less bottom room */
+.rd--prose {
+  padding-bottom: 4.5rem;
+}
+
+.rd--prose .rd-meta {
+  margin-bottom: 1.2rem;
+}
+
+/* short pages: the body becomes a column so main can absorb the leftover
+   height and the colophon sits on the window edge instead of mid-page */
+body.fill {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+body.fill > main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+body.fill > main > .rd {
+  flex: 1 0 auto;
+}
+
 /* the dark theme's `p` rule still paints body copy light; say it here */
 .rd-body p,
 .rd-body li,
@@ -214,6 +241,12 @@ body > footer .colophon a {
   line-height: 1.4;
   letter-spacing: 0;
   color: var(--rd-ink);
+}
+
+/* prose pages open straight into the body, so the first block loses the
+   space it would need after a heading */
+.rd-body > :first-child {
+  margin-top: 0;
 }
 
 /* struck-out text was the theme's accent (2.82:1 on paper) */

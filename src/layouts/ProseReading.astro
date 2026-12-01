@@ -1,0 +1,47 @@
+---
+// Prose pages (about, 404) in the measured design: the same article column,
+// palette and chrome as a post, without the post's date/read-time furniture.
+// Markdown supplies the body; `showTitle` is false when the markdown has its
+// own h1 (the 404 does).
+import Base from './Base.astro';
+import '../styles/reading.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path: string;
+  showTitle?: boolean;
+  /** mono line above the heading, e.g. "404" */
+  meta?: string;
+  /** pin the colophon to the bottom of the window on short pages */
+  fill?: boolean;
+}
+
+// markdown pages hand frontmatter over as `frontmatter`, not as props
+const fm = (Astro.props.frontmatter ?? {}) as Record<string, unknown>;
+const heading = (Astro.props.title ?? (fm.title as string) ?? '') as string;
+const showTitle = Astro.props.showTitle ?? (fm.showTitle as boolean) ?? true;
+const meta = (Astro.props.meta ?? (fm.meta as string) ?? '') as string;
+const fill = Astro.props.fill ?? (fm.fill as boolean) ?? false;
+const description = (Astro.props.description ?? (fm.description as string) ?? undefined) as
+  | string
+  | undefined;
+---
+
+<Base
+  pageTitle={heading}
+  description={description}
+  path={Astro.props.path}
+  type="website"
+  preloadSerif={false}
+  fillBody={fill}
+>
+  <article class="rd rd--prose">
+    {meta && <p class="rd-meta">{meta}</p>}
+    {showTitle && heading && <h1>{heading}</h1>}
+    {showTitle && heading && <hr class="rd-rule" />}
+    <div class="rd-body">
+      <slot />
+    </div>
+  </article>
+</Base>
