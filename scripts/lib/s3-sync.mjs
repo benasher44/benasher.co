@@ -30,6 +30,9 @@ export const CONTENT_TYPES = {
   // @fontsource ships .woff alongside .woff2 for older engines; the static
   // IBM Plex Mono package emits both, and an unmapped extension aborts the sync
   '.woff': 'font/woff',
+  // the web app manifest — .webmanifest is the registered extension, and an
+  // unmapped extension aborts the whole sync rather than skipping the file
+  '.webmanifest': 'application/manifest+json',
 };
 
 export function* enumerateSiteFiles(dir) {
