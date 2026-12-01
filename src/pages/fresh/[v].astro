@@ -137,7 +137,13 @@ const css = `
 `;
 ---
 
-<Base pageTitle={`Blog — ${v}`} path="/" type="website">
+<Base
+  pageTitle={`Blog — ${v}`}
+  path="/"
+  type="website"
+  preloadMono
+  preloadSerif={V.bodyFont === SERIF}
+>
   <style is:inline set:html={css} />
 
   <div class="hm">

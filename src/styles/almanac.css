@@ -111,12 +111,24 @@ body > header nav {
   text-transform: none;
   border-bottom: var(--rule-hair) solid transparent;
   padding-bottom: var(--space-3xs);
+  /* WCAG 2.2 target size (minimum): these were 44x19px */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current='page'] {
   color: var(--color-ink);
   border-bottom-color: var(--color-accent);
+}
+
+/* the theme toggle is absolutely positioned at the top right and overlaps
+   the last nav link on narrow screens, which also fails WCAG target size */
+@media (max-width: 44rem) {
+  .nav-links {
+    padding-right: 2.75rem;
+  }
 }
 
 /* ——— the theme control, on the masthead's baseline ——— */
@@ -318,6 +330,10 @@ body > footer a {
   color: var(--color-ink-2);
   text-decoration: none;
   border-bottom: var(--rule-hair) solid var(--color-rule);
+  /* WCAG 2.2 target size (minimum): these links were ~16px tall */
+  display: inline-block;
+  padding-block: 0.3rem;
+  min-height: 24px;
 }
 
 body > footer a:hover {

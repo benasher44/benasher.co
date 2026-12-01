@@ -50,6 +50,24 @@ body > header nav {
   padding-inline: 0;
   padding-bottom: 0.85rem;
   border-bottom: var(--hm-hair) solid var(--hm-rule);
+  font-family: var(--font-outlier);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+body > header nav a,
+body > header nav .nav-links a,
+body > header nav .brand {
+  color: var(--hm-ink-2);
+  font-family: var(--font-outlier);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+body > header nav a:hover {
+  color: var(--hm-accent);
 }
 
 /* the footer rule has to match the column, not the viewport */
@@ -69,10 +87,24 @@ body > footer .colophon {
 }
 
 /* the colophon's children carry their own colour from the old theme */
+body > footer .colophon,
 body > footer .colophon p,
 body > footer .colophon span,
 body > footer .colophon nav a {
   color: var(--hm-mute);
+  font-family: var(--font-outlier);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+}
+
+/* WCAG 2.2 target size: the footer links were ~16px tall */
+body > footer .colophon a {
+  display: inline-block;
+  padding-block: 0.32rem;
+  min-height: 24px;
+  font-family: var(--font-outlier);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
 }
 
 @media (max-width: 44rem) {

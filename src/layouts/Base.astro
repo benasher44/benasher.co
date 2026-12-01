@@ -32,6 +32,12 @@ interface Props {
   preloadMono?: boolean;
   /** page renders serif-italic blockquotes — preload fraunces italic */
   preloadSerifItalic?: boolean;
+  /**
+   * page sets body text in the serif face. False on the sans index, where
+   * every visible string is Hanken or Plex Mono — preloading Newsreader
+   * there cost 57KB of a 126KB page to render nothing.
+   */
+  preloadSerif?: boolean;
 }
 
 const {
@@ -42,6 +48,7 @@ const {
   pubDate,
   preloadMono = false,
   preloadSerifItalic = false,
+  preloadSerif = true,
 } = Astro.props;
 
 const nav = [
@@ -71,7 +78,11 @@ const now = new Date(); // build time
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121514" />
     <Seo pageTitle={pageTitle} description={description} path={path} type={type} pubDate={pubDate} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={displayLatinUrl} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href={bodyLatinUrl} />
+    {
+      preloadSerif && (
+        <link rel="preload" as="font" type="font/woff2" crossorigin href={bodyLatinUrl} />
+      )
+    }
     {
       preloadSerifItalic && (
         <link rel="preload" as="font" type="font/woff2" crossorigin href={bodyItalicUrl} />
