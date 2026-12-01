@@ -6,7 +6,7 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/home.css';
 import { formatIndexDate, laIso } from '../../lib/dates';
-import { sortedPosts } from '../../lib/posts';
+import { sortedPosts, readMinutes } from '../../lib/posts';
 import { MASTODON_URL, REPO_URL } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -102,11 +102,9 @@ const VARIANTS: Record<string, any> = {
 const V = VARIANTS[v] ?? VARIANTS.serif;
 const posts = await sortedPosts();
 
-// 238 wpm is the reading-speed convention the big sites use; floor at 1 min.
-const readMins = (post: { body?: string }) => {
-  const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 238));
-};
+// One read-time definition for the whole site: readMinutes in lib/posts,
+// which is the minutes.html convention the post pages already use. A second
+// implementation here printed 10 min for a post the post page called 13.
 
 const css = `
   :root {
@@ -154,18 +152,23 @@ const css = `
     <p class="hm-label">Posts</p>
     <ul class:list={['hm-list', V.inline && 'hm-list--inline']}>
       {
-        posts.map((post) => (
-          <li>
-            <time datetime={laIso(post.data.pubDate)}>{formatIndexDate(post.data.pubDate)}</time>
-            <div class="hm-item">
-              <div class="hm-head">
-                <a class="hm-title" href={`/${post.id}/`}>{post.data.title}</a>
-                <span class="hm-min">{readMins(post)} min</span>
+        posts.map((post) => {
+          const mins = readMinutes(post.body ?? '');
+          return (
+            <li>
+              <time datetime={laIso(post.data.pubDate)}>{formatIndexDate(post.data.pubDate)}</time>
+              <div class="hm-item">
+                <div class="hm-head">
+                  <a class="hm-title" href={`/${post.id}/`}>
+                    {post.data.title}
+                  </a>
+                  {mins && <span class="hm-min">{mins} min</span>}
+                </div>
+                {post.data.description && <p class="hm-snip">{post.data.description}</p>}
               </div>
-              {post.data.description && <p class="hm-snip">{post.data.description}</p>}
-            </div>
-          </li>
-        ))
+            </li>
+          );
+        })
       }
     </ul>
 
