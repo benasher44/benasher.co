@@ -2,7 +2,7 @@
 // Port of jekyll-seo-tag v2.8.0 output, tag-for-tag (verified against the
 // live site's <head> for a post page and the homepage).
 import { laIso } from '../lib/dates';
-import { SITE_URL, SITE_NAME, SITE_AUTHOR, SITE_DESCRIPTION, OG_IMAGE, MASTODON_URL, MASTODON_HANDLE } from '../lib/site';
+import { SITE_URL, SITE_NAME, SITE_AUTHOR, SITE_DESCRIPTION, OG_IMAGE, OG_WIDTH, OG_HEIGHT, MASTODON_URL, MASTODON_HANDLE } from '../lib/site';
 
 interface Props {
   pageTitle: string; // page title without the site suffix
@@ -27,7 +27,7 @@ const jsonLd =
         datePublished: pubDate ? laIso(pubDate) : undefined,
         description: desc,
         headline: pageTitle,
-        image: { width: 1000, height: 1000, url: OG_IMAGE, '@type': 'imageObject' },
+        image: { width: OG_WIDTH, height: OG_HEIGHT, url: OG_IMAGE, '@type': 'imageObject' },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         url,
       }
@@ -37,7 +37,7 @@ const jsonLd =
         author: { '@type': 'Person', name: SITE_AUTHOR, url: SITE_URL, sameAs: [MASTODON_URL] },
         description: SITE_DESCRIPTION,
         headline: pageTitle,
-        image: { width: 1000, height: 1000, url: OG_IMAGE, '@type': 'imageObject' },
+        image: { width: OG_WIDTH, height: OG_HEIGHT, url: OG_IMAGE, '@type': 'imageObject' },
         name: SITE_NAME,
         sameAs: [MASTODON_URL],
         url,
@@ -54,10 +54,10 @@ const jsonLd =
 <meta property="og:url" content={url} />
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:image" content={OG_IMAGE} />
-<meta property="og:image:height" content="1000" />
-<meta property="og:image:width" content="1000" />
+<meta property="og:image:height" content={String(OG_HEIGHT)} />
+<meta property="og:image:width" content={String(OG_WIDTH)} />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content={`${SITE_NAME} logo`} />
+<meta property="og:image:alt" content={`${SITE_NAME} — writing about software`} />
 <meta property="og:type" content={type} />
 <meta name="fediverse:creator" content={MASTODON_HANDLE} />
 {pubDate && <meta property="article:published_time" content={laIso(pubDate)} />}
