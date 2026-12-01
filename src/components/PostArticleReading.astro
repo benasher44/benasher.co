@@ -17,19 +17,6 @@ const minutes = readMinutes(post.body ?? '');
 const tags = post.data.tags ?? [];
 ---
 
-<style is:inline>
-  /* the light ground has to beat [data-theme="dark"] on the html element */
-  html,
-  body {
-    background: oklch(97.5% 0.006 85) !important;
-    color: oklch(24% 0.008 80) !important;
-  }
-  body > footer,
-  body > header {
-    background: transparent !important;
-  }
-</style>
-
 <article class="rd">
   <p class="rd-meta">
     <time datetime={laIso(post.data.pubDate)}>{formatDotted(post.data.pubDate)}</time>

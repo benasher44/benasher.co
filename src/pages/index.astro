@@ -1,45 +1,7 @@
 ---
-// Homepage: an index page, not a greeting. The head names the register and
-// says its scope; the register itself starts on the first screen. Every post
-// is a line in it, grouped by year. The newest post is the one row the page
-// points at: set in the accent and carrying its opening line, so the reader
-// gets one way in without the page ranking the rest.
-// Post URLs are /<slug>/ derived from content-collection filenames
-// (see the benasher-co skill invariant — never title-slugify).
-import Base from '../layouts/Base.astro';
-import PostRow from '../components/PostRow.astro';
-import { laYear } from '../lib/dates';
-import { sortedPosts } from '../lib/posts';
-
-const posts = await sortedPosts();
-
-// group by site-local year, preserving the newest-first order
-const years = [...new Set(posts.map((post) => laYear(post.data.pubDate)))];
-const grouped = years.map((year) => ({
-  year,
-  posts: posts.filter((post) => laYear(post.data.pubDate) === year),
-}));
-const span = `${years[years.length - 1]} to ${years[0]}`;
+// The homepage: the chosen direction, same component the previews use.
+import IndexHome from '../components/IndexHome.astro';
+import { VARIANTS } from '../lib/index-variants';
 ---
 
-<Base pageTitle="Blog" path="/" type="website">
-  <div class="index-head">
-    <h1>Everything I’ve published, newest first.</h1>
-    <p class="lead">{posts.length} posts, {span}.</p>
-  </div>
-
-  <div class="register">
-    {
-      grouped.map(({ year, posts: yearPosts }) => (
-        <section class="year-band" aria-labelledby={`year-${year}`}>
-          <h2 id={`year-${year}`}>{year}</h2>
-          <ul class="entries">
-            {yearPosts.map((post, i) => (
-              <PostRow post={post} lead={year === years[0] && i === 0} />
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-  </div>
-</Base>
+<IndexHome variant={VARIANTS['final-sans']} pageTitle="Blog" />

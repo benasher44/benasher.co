@@ -17,6 +17,24 @@
   --rd-code-ground: oklch(94.5% 0.006 85);
 }
 
+/* the toggle has to keep working: re-point the same variables rather than
+   hard-coding a light ground the theme switch can't reach */
+html[data-theme='dark'] {
+  --rd-ground: oklch(22% 0.006 80);
+  --rd-ink: oklch(90% 0.005 80);
+  --rd-ink-2: oklch(79% 0.005 80);
+  --rd-mute: oklch(64% 0.006 80);
+  --rd-rule: oklch(31% 0.005 80);
+  --rd-accent: oklch(72% 0.09 55);
+  --rd-code-ground: oklch(26% 0.006 80);
+}
+
+html,
+body {
+  background: var(--rd-ground) !important;
+  color: var(--rd-ink) !important;
+}
+
 /* ——— chrome: nav and colophon on the text column ——— */
 body > header {
   border-bottom: 0;

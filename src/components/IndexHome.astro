@@ -1,0 +1,68 @@
+---
+// The measured index. One definition, rendered by both `/` and the variant
+// previews, so the homepage and the thing you review can't drift apart.
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import { formatIndexDate, laIso } from '../lib/dates';
+import { sortedPosts, readMinutes } from '../lib/posts';
+import { MASTODON_URL, REPO_URL } from '../lib/site';
+import { indexCss, SERIF, type IndexVariant } from '../lib/index-variants';
+
+interface Props {
+  variant: IndexVariant;
+  pageTitle?: string;
+}
+
+const { variant: V, pageTitle = 'Blog' } = Astro.props;
+const posts = await sortedPosts();
+const css = indexCss(V);
+---
+
+<Base pageTitle={pageTitle} path="/" type="website" preloadMono preloadSerif={V.bodyFont === SERIF}>
+  <style is:inline set:html={css} />
+
+  <div class="hm">
+    <p class="hm-name">Ben Asher</p>
+
+    <h1 class="hm-say">Welcome to my blog.</h1>
+
+    <p class="hm-label">Posts</p>
+    <ul class:list={['hm-list', V.inline && 'hm-list--inline']}>
+      {
+        posts.map((post) => {
+          const mins = readMinutes(post.body ?? '');
+          return (
+            <li>
+              <time datetime={laIso(post.data.pubDate)}>{formatIndexDate(post.data.pubDate)}</time>
+              <div class="hm-item">
+                <div class="hm-head">
+                  <a class="hm-title" href={`/${post.id}/`}>
+                    {post.data.title}
+                  </a>
+                  {mins && <span class="hm-min">{mins} min</span>}
+                </div>
+                {post.data.description && <p class="hm-snip">{post.data.description}</p>}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <p class="hm-label">Elsewhere</p>
+    <ul class="hm-else">
+      <li>
+        <a rel="me" href={MASTODON_URL}>Mastodon</a>
+      </li>
+      <li>
+        <a href={REPO_URL}>Source</a>
+      </li>
+      <li>
+        <a href="/feed.xml">RSS</a>
+      </li>
+      <li>
+        <a href="/about/">About</a>
+      </li>
+    </ul>
+  </div>
+</Base>
