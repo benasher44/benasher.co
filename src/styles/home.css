@@ -10,6 +10,8 @@
 
 :root {
   --hm-measure: 40rem;
+  --hm-col: 4.5rem;
+  --hm-col-gap: 1.1rem;
   --hm-ground: oklch(24% 0.004 80);
   --hm-ink: oklch(88% 0.005 80);
   --hm-ink-2: oklch(78% 0.005 80);
@@ -22,7 +24,9 @@
   --hm-say-size: clamp(1.7rem, 2.2vw + 0.5rem, 2.4rem);
   --hm-row-pad: 0.85rem;
   --hm-hair: 1px;
-  --hm-top: 6.5rem;
+  /* the name label used to occupy the top of this space; without it the
+     heading needs less air above it or it floats */
+  --hm-top: 3.5rem;
   --hm-bottom: 7rem;
   --hm-label-top: 4.25rem;
 }
@@ -97,7 +101,9 @@ body > footer .colophon nav a {
   letter-spacing: 0.01em;
 }
 
-/* WCAG 2.2 target size: the footer links were ~16px tall */
+/* WCAG 2.2 target size: the footer links were ~16px tall. The underline is
+   text-decoration, not the theme's border-bottom — the padding that buys the
+   target size would push a border away from the text. */
 body > footer .colophon a {
   display: inline-block;
   padding-block: 0.32rem;
@@ -105,6 +111,11 @@ body > footer .colophon a {
   font-family: var(--font-outlier);
   font-size: 0.72rem;
   letter-spacing: 0.01em;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--hm-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 44rem) {
@@ -116,15 +127,6 @@ body > footer .colophon a {
   body > header nav {
     padding-right: 3.25rem;
   }
-}
-
-.hm-name {
-  font-family: var(--font-outlier);
-  font-weight: 400;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-  color: var(--hm-mute);
 }
 
 .hm-say {
@@ -187,8 +189,8 @@ body > footer .colophon a {
 
 .hm-list li {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  gap: 0 1.1rem;
+  grid-template-columns: var(--hm-col) 1fr;
+  gap: 0 var(--hm-col-gap);
   align-items: start;
   padding: var(--hm-row-pad) 0;
   border-bottom: var(--hm-hair) solid var(--hm-rule);
@@ -256,11 +258,13 @@ body > footer .colophon a {
   line-height: 1.4;
 }
 
-/* elsewhere is meta, not a second archive: one quiet row in the second face */
+/* elsewhere is meta, not a second archive: one quiet row in the second face.
+   Indented by the date gutter + gap so it shares the content edge with the
+   post titles, and so it follows that gutter when it changes at 40rem. */
 .hm-else {
-  margin-top: 0.9rem;
+  margin-top: 0.85rem;
+  padding-left: calc(var(--hm-col) + var(--hm-col-gap));
   list-style: none;
-  padding-left: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.75rem;
@@ -296,12 +300,16 @@ body > footer .colophon a {
 }
 
 @media (max-width: 40rem) {
+  :root {
+    --hm-col: 3.6rem;
+    --hm-col-gap: 0.8rem;
+  }
   .hm {
     padding-top: 3rem;
     padding-bottom: 4rem;
   }
   .hm-list li {
-    grid-template-columns: 3.6rem 1fr;
-    gap: 0 0.8rem;
+    grid-template-columns: var(--hm-col) 1fr;
+    gap: 0 var(--hm-col-gap);
   }
 }
