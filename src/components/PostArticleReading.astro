@@ -1,0 +1,58 @@
+---
+// Article view in the measured design: same palette, measure and mono meta as
+// the index. The dark Almanac treatment lives on in PostArticle.astro for the
+// other pages until they follow.
+import '../styles/reading.css';
+import { MASTODON_URL, REPO_URL } from '../lib/site';
+import { readMinutes } from '../lib/posts';
+import { formatDotted, laIso } from '../lib/dates';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const minutes = readMinutes(post.body ?? '');
+const tags = post.data.tags ?? [];
+---
+
+<style is:inline>
+  /* the light ground has to beat [data-theme="dark"] on the html element */
+  html,
+  body {
+    background: oklch(97.5% 0.006 85) !important;
+    color: oklch(24% 0.008 80) !important;
+  }
+  body > footer,
+  body > header {
+    background: transparent !important;
+  }
+</style>
+
+<article class="rd">
+  <p class="rd-meta">
+    <time datetime={laIso(post.data.pubDate)}>{formatDotted(post.data.pubDate)}</time>
+    {minutes && <span>{minutes} min read</span>}
+    {post.data.updated && <span>rev {formatDotted(post.data.updated)}</span>}
+  </p>
+
+  <h1>{post.data.title}</h1>
+
+  {post.data.description && <p class="rd-dek">{post.data.description}</p>}
+
+  <hr class="rd-rule" />
+
+  <div class="rd-body">
+    <slot />
+  </div>
+
+  <div class="rd-foot">
+    <div>filed under {tags.join(' · ')}</div>
+    <div class="links">
+      <a href={MASTODON_URL}>Mastodon</a>
+      <a href={`${REPO_URL}/issues`}>Report an issue</a>
+      <a href={REPO_URL}>Edit on GitHub</a>
+    </div>
+  </div>
+</article>

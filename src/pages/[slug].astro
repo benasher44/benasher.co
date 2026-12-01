@@ -2,7 +2,7 @@
 // Port of the `/:title/` permalink: slug = collection id = filename slug
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import PostArticle from '../components/PostArticle.astro';
+import PostArticleReading from '../components/PostArticleReading.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -12,14 +12,10 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
-// Preload exactly the variable fonts a page's rendered content needs, so the
-// head links stay truthful (a preloaded-but-unused font is a console warning
-// and wasted bytes). Fenced code first (indented code doesn't occur in this
-// corpus), blockquote lines after stripping those fences — a `>` inside a
-// code sample must not preload the serif-italic face.
-const markdownWithoutFences = (post.body ?? '').replace(/^```[^\n]*$[\s\S]*?^```$/gm, '');
+// The article view sets body copy in the sans face, so the serif is not
+// preloaded here — the same reasoning that took 57KB off the index. Fenced
+// code still needs the mono face.
 const preloadMono = (post.body ?? '').includes('```');
-const preloadSerifItalic = /^\s*>/m.test(markdownWithoutFences);
 ---
 
 <Base
@@ -29,9 +25,9 @@ const preloadSerifItalic = /^\s*>/m.test(markdownWithoutFences);
   type="article"
   pubDate={post.data.pubDate}
   preloadMono={preloadMono}
-  preloadSerifItalic={preloadSerifItalic}
+  preloadSerif={false}
 >
-  <PostArticle post={post}>
+  <PostArticleReading post={post}>
     <Content />
-  </PostArticle>
+  </PostArticleReading>
 </Base>

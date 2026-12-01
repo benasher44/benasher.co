@@ -1,0 +1,319 @@
+/* Reading: the shared look for the article view.
+   Same palette, measure and chrome as the index (home.css). If a value
+   changes here it must change there too — the two files are kept in step by
+   hand rather than by import, so the exploration variants in home.css can
+   keep their own dark/paper palettes without dragging the post with them. */
+
+:root {
+  --rd-ground: oklch(97.5% 0.006 85);
+  --rd-ink: oklch(24% 0.008 80);
+  --rd-ink-2: oklch(34% 0.008 80);
+  --rd-mute: oklch(48% 0.008 80);
+  --rd-rule: oklch(86% 0.006 80);
+  --rd-accent: oklch(50% 0.11 45);
+  --rd-measure: 40rem;
+  --rd-hair: 1px;
+  --rd-gutter: 1.5rem;
+  --rd-code-ground: oklch(94.5% 0.006 85);
+}
+
+/* ——— chrome: nav and colophon on the text column ——— */
+body > header {
+  border-bottom: 0;
+}
+
+body > header nav {
+  max-width: var(--rd-measure);
+  margin-inline: auto;
+  padding-inline: 0;
+  padding-bottom: 0.85rem;
+  border-bottom: var(--rd-hair) solid var(--rd-rule);
+}
+
+body > header nav a,
+body > header nav .nav-links a,
+body > header nav .brand {
+  color: var(--rd-ink-2);
+  font-family: var(--font-outlier);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+body > header nav a:hover {
+  color: var(--rd-accent);
+}
+
+body > footer {
+  max-width: var(--rd-measure);
+  margin-inline: auto;
+  padding-inline: 0;
+  border-top: 0;
+}
+
+body > footer .colophon {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+  padding-top: 1.1rem;
+  border-top: var(--rd-hair) solid var(--rd-rule);
+}
+
+body > footer .colophon,
+body > footer .colophon p,
+body > footer .colophon span,
+body > footer .colophon nav a,
+body > footer .colophon a {
+  color: var(--rd-mute);
+  font-family: var(--font-outlier);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+}
+
+body > footer .colophon a {
+  display: inline-block;
+  padding-block: 0.32rem;
+  min-height: 24px;
+}
+
+@media (max-width: 44rem) {
+  body > header nav,
+  body > footer .colophon {
+    padding-inline: var(--rd-gutter);
+  }
+  body > header nav {
+    padding-right: 3.25rem;
+  }
+}
+
+/* ——— the article ——— */
+.rd {
+  max-width: calc(var(--rd-measure) + 2 * var(--rd-gutter));
+  margin-inline: auto;
+  padding: 3.25rem var(--rd-gutter) 5rem;
+  color: var(--rd-ink);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  font-weight: 400;
+}
+
+/* the dark theme's `p` rule still paints body copy light; say it here */
+.rd-body p,
+.rd-body li,
+.rd-body h2,
+.rd-body h3,
+.rd-body h4,
+.rd-body td,
+.rd-body th {
+  color: var(--rd-ink);
+}
+
+.rd-body blockquote,
+.rd-body blockquote p {
+  color: var(--rd-ink-2);
+}
+
+.rd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0 0 1.6rem;
+  font-family: var(--font-outlier);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--rd-mute);
+}
+
+.rd h1 {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.3vw + 1.25rem, 2.5rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--rd-ink);
+  text-wrap: balance;
+}
+
+.rd-dek {
+  margin: 0 0 2.1rem;
+  max-width: 33rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--rd-mute);
+  text-wrap: pretty;
+}
+
+.rd-rule {
+  border: 0;
+  border-top: var(--rd-hair) solid var(--rd-rule);
+  margin: 0 0 2.4rem;
+}
+
+/* body copy */
+.rd-body > p {
+  margin: 0 0 1.4rem;
+}
+
+.rd-body > p:first-child {
+  margin-top: 0;
+}
+
+.rd-body h2 {
+  margin: 2.9rem 0 0.9rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.008em;
+  color: var(--rd-ink);
+}
+
+.rd-body h3 {
+  margin: 2.1rem 0 0.7rem;
+  font-size: 1.075rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--rd-ink);
+}
+
+/* the old stylesheet sets h4/h5 to the serif; that one heading was why
+   Newsreader still downloaded on a page that never sets it */
+.rd-body h4,
+.rd-body h5,
+.rd-body h6 {
+  margin: 1.8rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--rd-ink);
+}
+
+/* struck-out text was the theme's accent (2.82:1 on paper) */
+.rd-body del {
+  color: var(--rd-mute);
+}
+
+.rd-body a {
+  color: var(--rd-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rd-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.rd-body a:hover {
+  color: var(--rd-accent);
+  text-decoration-color: var(--rd-accent);
+}
+
+.rd-body strong {
+  font-weight: 600;
+}
+
+.rd-body em {
+  font-style: italic;
+}
+
+.rd-body ul,
+.rd-body ol {
+  margin: 0 0 1.4rem;
+  padding-left: 1.3rem;
+}
+
+.rd-body li {
+  margin: 0.35rem 0;
+}
+
+.rd-body li::marker {
+  color: var(--rd-mute);
+}
+
+.rd-body blockquote {
+  margin: 1.9rem 0;
+  padding-left: 1.2rem;
+  border-left: 2px solid var(--rd-rule);
+  color: var(--rd-ink-2);
+  font-style: italic;
+}
+
+.rd-body blockquote > p:last-child {
+  margin-bottom: 0;
+}
+
+.rd-body code {
+  font-family: var(--font-outlier);
+  font-size: 0.85em;
+  color: var(--rd-ink);
+  background: var(--rd-code-ground);
+  padding: 0.12em 0.36em;
+  border-radius: 2px;
+}
+
+/* code blocks stay dark in both themes (astro.config shikiConfig uses the
+   same github-dark-high-contrast palette for light and dark), so the block
+   keeps its own ground and its token colours stay legible */
+.rd-body pre {
+  margin: 0 0 1.7rem;
+  padding: 1rem 1.15rem;
+  background: oklch(22% 0.008 80);
+  border: 0;
+  border-radius: 2px;
+  color: oklch(90% 0.005 80);
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.rd-body pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+  color: oklch(90% 0.005 80);
+}
+
+.rd-body hr {
+  border: 0;
+  border-top: var(--rd-hair) solid var(--rd-rule);
+  margin: 2.5rem 0;
+}
+
+/* foot */
+.rd-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 3.5rem;
+  padding-top: 1.1rem;
+  border-top: var(--rd-hair) solid var(--rd-rule);
+  font-family: var(--font-outlier);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  color: var(--rd-mute);
+}
+
+.rd-foot a {
+  color: var(--rd-ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rd-rule);
+  display: inline-block;
+  padding-block: 0.3rem;
+  min-height: 24px;
+}
+
+.rd-foot a:hover {
+  color: var(--rd-accent);
+  border-bottom-color: var(--rd-accent);
+}
+
+.rd-foot .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
