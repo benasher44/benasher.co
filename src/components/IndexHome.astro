@@ -1,31 +1,26 @@
 ---
-// The measured index. One definition, rendered by both `/` and the variant
-// previews, so the homepage and the thing you review can't drift apart.
+// The measured index — the homepage. There is no variant table any more: the
+// direction was chosen and its values live in home.css.
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import { formatIndexDate, laIso } from '../lib/dates';
 import { sortedPosts, readMinutes } from '../lib/posts';
 import { MASTODON_URL, REPO_URL } from '../lib/site';
-import { indexCss, SERIF, type IndexVariant } from '../lib/index-variants';
 
 interface Props {
-  variant: IndexVariant;
   pageTitle?: string;
 }
 
-const { variant: V, pageTitle = 'Blog' } = Astro.props;
+const { pageTitle = 'Blog' } = Astro.props;
 const posts = await sortedPosts();
-const css = indexCss(V);
 ---
 
-<Base pageTitle={pageTitle} path="/" type="website" preloadMono preloadSerif={V.bodyFont === SERIF}>
-  <style is:inline set:html={css} />
-
+<Base pageTitle={pageTitle} path="/" type="website" preloadMono preloadSerif={false}>
   <div class="hm">
     <h1 class="hm-say">Welcome to my blog.</h1>
 
     <h2 class="hm-label">Posts</h2>
-    <ul class:list={['hm-list', V.inline && 'hm-list--inline']}>
+    <ul class="hm-list">
       {
         posts.map((post) => {
           const mins = readMinutes(post.body ?? '');

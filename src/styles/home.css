@@ -1,26 +1,24 @@
-/* Hallmark · the measured direction, driven entirely by custom properties so a
-   variant changes one lever and nothing else. Baseline numbers come from the
-   six references:
-     measure 442-700 (median 640) · body 18-20px at 1.4-1.63 · serif in 4 of 6
-     dark warm ground in 4 of 6 · ink never white · nothing above 40px
-     meta in a second face at 9-13px · links underlined in 4 of 6
+/* Hallmark · the measured direction. Baseline numbers come from the reference
+   set: measure 442-700 (median 640) · body 18-20px at 1.4-1.63 · meta in a
+   second face at 9-13px. The palette is the same one reading.css uses for the
+   article view, so index and post are one system rather than two.
 
-   Each variant page sets these on :root, so the nav and colophon follow the
-   same column as the text. */
+   These were a variant table while the direction was being chosen; the choice
+   is made, so the values live here and nothing renders them conditionally. */
 
 :root {
   --hm-measure: 40rem;
   --hm-col: 4.5rem;
   --hm-col-gap: 1.1rem;
-  --hm-ground: oklch(24% 0.004 80);
-  --hm-ink: oklch(88% 0.005 80);
-  --hm-ink-2: oklch(78% 0.005 80);
-  --hm-mute: oklch(62% 0.006 80);
-  --hm-rule: oklch(33% 0.004 80);
-  --hm-accent: oklch(72% 0.09 55);
+  --hm-ground: oklch(97.5% 0.006 85);
+  --hm-ink: oklch(24% 0.008 80);
+  --hm-ink-2: oklch(34% 0.008 80);
+  --hm-mute: oklch(48% 0.008 80);
+  --hm-rule: oklch(86% 0.006 80);
+  --hm-accent: oklch(50% 0.11 45);
   --hm-body-font: var(--font-display);
-  --hm-body-size: 1.1875rem;
-  --hm-lead: 1.62;
+  --hm-body-size: 1.125rem;
+  --hm-lead: 1.55;
   --hm-say-size: clamp(1.7rem, 2.2vw + 0.5rem, 2.4rem);
   --hm-row-pad: 0.85rem;
   --hm-hair: 1px;
@@ -29,6 +27,46 @@
   --hm-top: 3.5rem;
   --hm-bottom: 7rem;
   --hm-label-top: 4.25rem;
+}
+
+/* the dark theme re-points the same variables, so the toggle keeps working */
+html[data-theme='dark'] {
+  --hm-ground: oklch(22% 0.006 80);
+  --hm-ink: oklch(90% 0.005 80);
+  --hm-ink-2: oklch(79% 0.005 80);
+  --hm-mute: oklch(64% 0.006 80);
+  --hm-rule: oklch(31% 0.005 80);
+  --hm-accent: oklch(72% 0.09 55);
+}
+
+/* the theme's [data-theme] rules outrank a plain body selector, so the ground
+   and ink are forced — they read the variables, so the toggle still works */
+html,
+body {
+  background: var(--hm-ground) !important;
+  color: var(--hm-ink) !important;
+}
+
+body > header {
+  border-bottom-color: var(--hm-rule) !important;
+}
+
+body > header .brand,
+body > header .nav-links a {
+  color: var(--hm-ink) !important;
+}
+
+#theme-toggle {
+  color: var(--hm-ink-2) !important;
+}
+
+body > footer {
+  border-top-color: var(--hm-rule) !important;
+}
+
+body > footer .colophon,
+body > footer .colophon a {
+  color: var(--hm-mute) !important;
 }
 
 .hm {
