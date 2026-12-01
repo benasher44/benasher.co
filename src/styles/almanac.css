@@ -18,7 +18,9 @@
 @import url('./tokens.css');
 @import url('./base.css');
 @import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/hanken-grotesk/wght-italic.css';
 @import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/newsreader/wght-italic.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 

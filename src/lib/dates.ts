@@ -23,7 +23,7 @@ export function laOffset(date: Date): string {
 
 // Calendar parts of a Date in site-local time. Post dates arrive as
 // UTC midnight-shifted Dates (2020-02-09T08:00Z for PST midnight).
-function laParts(date: Date) {
+export function laParts(date: Date) {
   const offset = laOffset(date);
   const hours = offset === '-07:00' ? 7 : 8;
   const local = new Date(date.getTime() - hours * 3600 * 1000);
@@ -66,5 +66,8 @@ export function laYear(date: Date): number {
 
 // Liquid "%b %e, %Y" (footer "last updated"): "Sep 28, 2026"
 export function formatShortDate(date: Date): string {
-  return `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+  // laParts, not getMonth/getDate: those read the build machine's timezone,
+  // which printed "Nov 30" on a CI build made on the evening of Nov 29 in LA
+  const { month, day, year } = laParts(date);
+  return `${MONTHS[month]} ${day}, ${year}`;
 }
