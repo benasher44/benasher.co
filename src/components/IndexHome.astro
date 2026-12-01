@@ -5,7 +5,6 @@ import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import { formatIndexDate, laIso } from '../lib/dates';
 import { sortedPosts, readMinutes } from '../lib/posts';
-import { MASTODON_URL, REPO_URL } from '../lib/site';
 
 interface Props {
   pageTitle?: string;
@@ -40,22 +39,6 @@ const posts = await sortedPosts();
           );
         })
       }
-    </ul>
-
-    <h2 class="hm-label">Elsewhere</h2>
-    <ul class="hm-else">
-      <li>
-        <a rel="me" href={MASTODON_URL}>Mastodon</a>
-      </li>
-      <li>
-        <a href={REPO_URL}>Source</a>
-      </li>
-      <li>
-        <a href="/feed.xml">RSS</a>
-      </li>
-      <li>
-        <a href="/about/">About</a>
-      </li>
     </ul>
   </div>
 </Base>

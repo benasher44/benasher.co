@@ -18,14 +18,15 @@
   --hm-accent: oklch(50% 0.11 45);
   --hm-body-font: var(--font-display);
   --hm-body-size: 1.125rem;
-  --hm-lead: 1.55;
   --hm-say-size: clamp(1.7rem, 2.2vw + 0.5rem, 2.4rem);
   --hm-row-pad: 0.85rem;
   --hm-hair: 1px;
   /* the name label used to occupy the top of this space; without it the
      heading needs less air above it or it floats */
   --hm-top: 3.5rem;
-  --hm-bottom: 7rem;
+  /* sized when the Elsewhere row closed the page; without it the list's last
+     rule sat 132px above the footer rule and read as a gap */
+  --hm-bottom: 4.5rem;
   --hm-label-top: 4.25rem;
 }
 
@@ -185,29 +186,6 @@ body > footer .colophon a {
   white-space: nowrap;
 }
 
-.hm-bio {
-  margin-top: 1.9rem;
-  font-family: var(--hm-body-font);
-  font-weight: 400;
-  font-size: var(--hm-body-size);
-  line-height: var(--hm-lead);
-  color: var(--hm-ink-2);
-}
-
-.hm-bio a,
-.hm-else a {
-  color: var(--hm-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--hm-rule);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.hm-bio a:hover,
-.hm-else a:hover {
-  text-decoration-color: var(--hm-accent);
-}
-
 .hm-label {
   margin-top: var(--hm-label-top);
   margin-bottom: 0;
@@ -297,47 +275,6 @@ body > footer .colophon a {
   display: block;
   margin-top: 0.3rem;
   line-height: 1.4;
-}
-
-/* elsewhere is meta, not a second archive: one quiet row in the second face.
-   Indented by the date gutter + gap so it shares the content edge with the
-   post titles, and so it follows that gutter when it changes at 40rem. */
-.hm-else {
-  margin-top: 0.85rem;
-  padding-left: calc(var(--hm-col) + var(--hm-col-gap));
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.75rem;
-}
-
-.hm-else li {
-  padding: 0;
-  border-bottom: 0;
-  font-family: var(--font-outlier);
-  font-size: 0.75rem;
-  line-height: 1.9;
-  color: var(--hm-mute);
-}
-
-.hm-else a {
-  color: var(--hm-ink-2);
-  text-decoration: underline;
-  text-decoration-color: var(--hm-rule);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.hm-else a:hover {
-  color: var(--hm-accent);
-  text-decoration-color: var(--hm-accent);
-}
-
-.hm-else .what {
-  font-family: var(--font-outlier);
-  font-size: 0.72rem;
-  color: var(--hm-mute);
-  margin-left: 0.5rem;
 }
 
 @media (max-width: 40rem) {
