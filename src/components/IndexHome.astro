@@ -24,7 +24,7 @@ const css = indexCss(V);
   <div class="hm">
     <h1 class="hm-say">Welcome to my blog.</h1>
 
-    <p class="hm-label">Posts</p>
+    <h2 class="hm-label">Posts</h2>
     <ul class:list={['hm-list', V.inline && 'hm-list--inline']}>
       {
         posts.map((post) => {
@@ -47,7 +47,7 @@ const css = indexCss(V);
       }
     </ul>
 
-    <p class="hm-label">Elsewhere</p>
+    <h2 class="hm-label">Elsewhere</h2>
     <ul class="hm-else">
       <li>
         <a rel="me" href={MASTODON_URL}>Mastodon</a>

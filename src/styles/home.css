@@ -172,6 +172,9 @@ body > footer .colophon a {
 
 .hm-label {
   margin-top: var(--hm-label-top);
+  margin-bottom: 0;
+  /* the old stylesheet caps h2 at 30ch; this label's rule spans the column */
+  max-width: none;
   padding-bottom: 0.7rem;
   border-bottom: var(--hm-hair) solid var(--hm-rule);
   font-family: var(--font-outlier);
