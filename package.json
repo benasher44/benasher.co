@@ -25,6 +25,10 @@
     "oxlint": "^1.90.0",
     "sass-embedded": "^1.106.1"
   },
+  "resolutions": {
+    "node-gyp@npm:latest": "patch:node-gyp@npm%3A13.0.2#~/.yarn/patches/node-gyp-npm-13.0.2-e24de51cbd.patch",
+    "tar": "^8.0.5"
+  },
   "engines": {
     "node": ">=26"
   },
