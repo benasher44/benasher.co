@@ -167,7 +167,7 @@ body > footer .colophon nav {
      line box the glyphs land on the baseline (measured 0.2px off) and read
      3.9px low, so they are lifted to the cap-height centre instead */
   align-self: center;
-  transform: translateY(-4px);
+  transform: translateY(-5.5px);
   /* the links carry padding for the tap target; pull the row back so the
      first glyph sits on the column edge with the text above it */
   margin-inline: -0.3rem;

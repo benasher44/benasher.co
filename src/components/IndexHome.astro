@@ -14,7 +14,7 @@ const { pageTitle = 'Blog' } = Astro.props;
 const posts = await sortedPosts();
 ---
 
-<Base pageTitle={pageTitle} path="/" type="website" preloadMono preloadSerif={false}>
+<Base pageTitle={pageTitle} path="/" type="website">
   <div class="hm">
     <h1 class="hm-say">Welcome to my blog.</h1>
 

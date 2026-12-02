@@ -58,8 +58,10 @@
   --color-focus: oklch(46% 0.19 350);
   --color-sheet: oklch(93.5% 0.008 245);
   --font-display: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Newsreader Variable', ui-serif, Georgia, serif;
-  --font-outlier: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-body: var(--font-display);
+  --font-outlier:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
   --radius-card: 0;
   --radius-pill: 2px;
   --rule-hair: 1px;

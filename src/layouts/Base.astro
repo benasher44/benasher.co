@@ -19,9 +19,6 @@ import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 // old design's faces and are no longer set anywhere, so preloading them cost
 // three round trips ahead of the type that does render.
 import displayLatinUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
-import bodyLatinUrl from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
-import bodyItalicUrl from '@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2?url';
-import monoLatinUrl from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 
 interface Props {
   pageTitle: string;
@@ -29,16 +26,6 @@ interface Props {
   path: string;
   type?: 'website' | 'article';
   pubDate?: Date;
-  /** page renders mono code faces — preload jetbrains-mono latin */
-  preloadMono?: boolean;
-  /** page renders serif-italic blockquotes — preload fraunces italic */
-  preloadSerifItalic?: boolean;
-  /**
-   * page sets body text in the serif face. False on the sans index, where
-   * every visible string is Hanken or Plex Mono — preloading Newsreader
-   * there cost 57KB of a 126KB page to render nothing.
-   */
-  preloadSerif?: boolean;
   /** short pages: make the body a column so the colophon sits at the window bottom */
   fillBody?: boolean;
 }
@@ -49,9 +36,6 @@ const {
   path,
   type,
   pubDate,
-  preloadMono = false,
-  preloadSerifItalic = false,
-  preloadSerif = true,
   fillBody = false,
 } = Astro.props;
 
@@ -85,19 +69,7 @@ const now = new Date(); // build time
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121514" />
     <Seo pageTitle={pageTitle} description={description} path={path} type={type} pubDate={pubDate} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={displayLatinUrl} />
-    {
-      preloadSerif && (
-        <link rel="preload" as="font" type="font/woff2" crossorigin href={bodyLatinUrl} />
-      )
-    }
-    {
-      preloadSerifItalic && (
-        <link rel="preload" as="font" type="font/woff2" crossorigin href={bodyItalicUrl} />
-      )
-    }
-    {preloadMono && (
-      <link rel="preload" as="font" type="font/woff2" crossorigin href={monoLatinUrl} />
-    )}
+
     <script is:inline>
       // set the theme before first paint — no flash.
       // ?theme=light|dark wins (shareable/previewable), then localStorage, then system.
