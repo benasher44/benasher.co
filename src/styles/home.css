@@ -102,10 +102,10 @@ body > header nav a,
 body > header nav .nav-links a,
 body > header nav .brand {
   color: var(--hm-ink-2);
-  font-family: var(--font-outlier);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
   text-decoration: none;
 }
 
@@ -136,7 +136,7 @@ body > footer .colophon span,
 body > footer .colophon nav a {
   color: var(--hm-mute);
   font-family: var(--font-outlier);
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.01em;
 }
 
@@ -148,7 +148,7 @@ body > footer .colophon a {
   padding-block: 0.32rem;
   min-height: 24px;
   font-family: var(--font-outlier);
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.01em;
   border-bottom: 0;
   text-decoration: underline;
@@ -167,7 +167,7 @@ body > footer .colophon nav {
      line box the glyphs land on the baseline (measured 0.2px off) and read
      3.9px low, so they are lifted to the cap-height centre instead */
   align-self: center;
-  transform: translateY(-5.5px);
+  transform: translateY(-6px);
   /* the links carry padding for the tap target; pull the row back so the
      first glyph sits on the column edge with the text above it */
   margin-inline: -0.3rem;
@@ -240,8 +240,8 @@ body > footer .colophon nav a:hover svg {
   border-bottom: var(--hm-hair) solid var(--hm-rule);
   font-family: var(--font-outlier);
   font-weight: 400;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.03em;
   color: var(--hm-mute);
 }
 
@@ -275,7 +275,7 @@ body > footer .colophon nav a:hover svg {
 .hm-min {
   flex: none;
   font-family: var(--font-outlier);
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   line-height: 1.9;
   color: var(--hm-mute);
   white-space: nowrap;
@@ -292,7 +292,7 @@ body > footer .colophon nav a:hover svg {
 
 .hm-list time {
   font-family: var(--font-outlier);
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   line-height: 1.9;
   color: var(--hm-mute);
   white-space: nowrap;
