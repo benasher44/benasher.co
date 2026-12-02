@@ -1,0 +1,48 @@
+---
+// One page per tag, built from the same register as the index: the row markup
+// and every class here are the homepage's, so a tag page costs no new css.
+import Base from '../../layouts/Base.astro';
+import '../../styles/home.css';
+import { formatIndexDate, laIso } from '../../lib/dates';
+import { readMinutes } from '../../lib/posts';
+import { tagPages } from '../../lib/tags';
+
+export async function getStaticPaths() {
+  const pages = await tagPages();
+  return pages.map((page) => ({
+    params: { tag: page.slug },
+    props: { tag: page.tag, posts: page.posts },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const slug = Astro.params.tag;
+---
+
+<Base pageTitle={`Posts tagged ${tag}`} path={`/tags/${slug}/`} type="website">
+  <div class="hm">
+    <h1 class="hm-say">Posts tagged {tag}.</h1>
+
+    <ul class="hm-list">
+      {
+        posts.map((post) => {
+          const mins = readMinutes(post.body ?? '');
+          return (
+            <li>
+              <time datetime={laIso(post.data.pubDate)}>{formatIndexDate(post.data.pubDate)}</time>
+              <div class="hm-item">
+                <div class="hm-head">
+                  <a class="hm-title" href={`/${post.id}/`}>
+                    {post.data.title}
+                  </a>
+                  {mins && <span class="hm-min">{mins} min</span>}
+                </div>
+                {post.data.description && <p class="hm-snip">{post.data.description}</p>}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</Base>

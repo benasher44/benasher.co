@@ -1,15 +1,6 @@
 ---
-// Homepage: all posts, newest first, card mode.
-// Post URLs are /<slug>/ derived from content-collection filenames
-// (see the benasher-co skill invariant — never title-slugify).
-import Base from '../layouts/Base.astro';
-import PostCard from '../components/PostCard.astro';
-import { sortedPosts } from '../lib/posts';
-
-const posts = await sortedPosts();
+// The homepage.
+import IndexHome from '../components/IndexHome.astro';
 ---
 
-<Base pageTitle="Blog" path="/" type="website">
-  <h1 class="sr-only">Blog</h1>
-  {posts.map((post) => <PostCard post={post} />)}
-</Base>
+<IndexHome pageTitle="Blog" />

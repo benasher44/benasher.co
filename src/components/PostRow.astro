@@ -1,0 +1,30 @@
+---
+// One line of the register: date, title, read time. The newest post is the
+// lead: it carries its opening line too, because it is the row the page
+// points at. The year grouping lives in index.astro, so the row only carries
+// month/day.
+import { formatIndexDate, laIso } from '../lib/dates';
+import { excerpt, readMinutes } from '../lib/posts';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  lead?: boolean;
+}
+
+const { post, lead = false } = Astro.props;
+const href = `/${post.id}/`;
+const minutes = readMinutes(post.body ?? '');
+// the opening of the post itself; the frontmatter description stays for meta tags
+const preview = excerpt(post.body) || post.data.description;
+---
+
+<li class:list={['entry', lead && 'entry--lead']}>
+  <div class="d">
+    <time datetime={laIso(post.data.pubDate)}>{formatIndexDate(post.data.pubDate)}</time>
+    {post.data.updated && <span class="rev">revised</span>}
+  </div>
+  <h3 class="t"><a href={href}>{post.data.title}</a></h3>
+  <span class="m">{minutes ? `${minutes} min` : ''}</span>
+  {lead && <p class="dek">{preview}</p>}
+</li>

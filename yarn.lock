@@ -1278,24 +1278,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/fraunces@npm:^5.3.0":
+"@fontsource-variable/hanken-grotesk@npm:^5.3.0":
   version: 5.3.0
-  resolution: "@fontsource-variable/fraunces@npm:5.3.0"
-  checksum: 10c0/da14d7f20276a86a8c18ac4b083aaf6fad5b22fa64918353e53c865bfeab8ab245f278bb527496c9844a295c38319c2581ff1b781a4a29e5b2b3dde8eb3a87d7
-  languageName: node
-  linkType: hard
-
-"@fontsource-variable/inter@npm:^5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource-variable/inter@npm:5.3.0"
-  checksum: 10c0/46fbe41e8482a718f99634c8254346c6081d615415059be12e177224c903d688199125967825e75d4b8122668fd83f70880e11d4e02d08c20b503c65fe2a96d1
-  languageName: node
-  linkType: hard
-
-"@fontsource-variable/jetbrains-mono@npm:^5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource-variable/jetbrains-mono@npm:5.3.0"
-  checksum: 10c0/ba983321b530a56696b12390a377c79a962376a33359eeda37c9a2141450802e0b630e6c232d90aab0281179e623d01c77d1bc8059ce595fe865fbc6d6022ffb
+  resolution: "@fontsource-variable/hanken-grotesk@npm:5.3.0"
+  checksum: 10c0/b513e1fe799b66ed77b4c71433a82be47031b3eb9cc947bd9ca471532ba7bc924149c194dcafc1ffc6cb12316a177e16a93e9f25d514842314e27ae4bde77647
   languageName: node
   linkType: hard
 
@@ -4277,9 +4263,7 @@ __metadata:
     "@astrojs/rss": "npm:^4.0.19"
     "@aws-sdk/client-cloudfront": "npm:^3.1159.0"
     "@aws-sdk/client-s3": "npm:^3.1159.0"
-    "@fontsource-variable/fraunces": "npm:^5.3.0"
-    "@fontsource-variable/inter": "npm:^5.3.0"
-    "@fontsource-variable/jetbrains-mono": "npm:^5.3.0"
+    "@fontsource-variable/hanken-grotesk": "npm:^5.3.0"
     "@picocss/pico": "npm:^2.1.1"
     "@types/node": "npm:^26"
     astro: "npm:^7.4.7"

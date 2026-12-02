@@ -23,7 +23,7 @@ export function laOffset(date: Date): string {
 
 // Calendar parts of a Date in site-local time. Post dates arrive as
 // UTC midnight-shifted Dates (2020-02-09T08:00Z for PST midnight).
-function laParts(date: Date) {
+export function laParts(date: Date) {
   const offset = laOffset(date);
   const hours = offset === '-07:00' ? 7 : 8;
   const local = new Date(date.getTime() - hours * 3600 * 1000);
@@ -47,12 +47,27 @@ export function laIso(date: Date): string {
 // Liquid's date_to_string: "09 Feb 2020"
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-export function formatDateString(date: Date): string {
+// Dotted date for the index gutter: "2020.08.16"
+export function formatDotted(date: Date): string {
   const { year, month, day } = laParts(date);
-  return `${String(day).padStart(2, '0')} ${MONTHS[month]} ${year}`;
+  return `${year}.${String(month + 1).padStart(2, '0')}.${String(day).padStart(2, '0')}`;
+}
+
+// Compact index date, month abbreviated and lowercase: "apr 04"
+export function formatIndexDate(date: Date): string {
+  const { month, day } = laParts(date);
+  return `${MONTHS[month].toLowerCase()} ${String(day).padStart(2, '0')}`;
+}
+
+// Year in site-local time — the homepage groups its index by this.
+export function laYear(date: Date): number {
+  return laParts(date).year;
 }
 
 // Liquid "%b %e, %Y" (footer "last updated"): "Sep 28, 2026"
 export function formatShortDate(date: Date): string {
-  return `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+  // laParts, not getMonth/getDate: those read the build machine's timezone,
+  // which printed "Nov 30" on a CI build made on the evening of Nov 29 in LA
+  const { month, day, year } = laParts(date);
+  return `${MONTHS[month]} ${day}, ${year}`;
 }

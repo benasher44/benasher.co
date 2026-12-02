@@ -1,0 +1,44 @@
+---
+// The measured index — the homepage. There is no variant table any more: the
+// direction was chosen and its values live in home.css.
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import { formatIndexDate, laIso } from '../lib/dates';
+import { sortedPosts, readMinutes } from '../lib/posts';
+
+interface Props {
+  pageTitle?: string;
+}
+
+const { pageTitle = 'Blog' } = Astro.props;
+const posts = await sortedPosts();
+---
+
+<Base pageTitle={pageTitle} path="/" type="website">
+  <div class="hm">
+    <h1 class="hm-say">Welcome to my blog.</h1>
+
+    <h2 class="hm-label">Posts</h2>
+    <ul class="hm-list">
+      {
+        posts.map((post) => {
+          const mins = readMinutes(post.body ?? '');
+          return (
+            <li>
+              <time datetime={laIso(post.data.pubDate)}>{formatIndexDate(post.data.pubDate)}</time>
+              <div class="hm-item">
+                <div class="hm-head">
+                  <a class="hm-title" href={`/${post.id}/`}>
+                    {post.data.title}
+                  </a>
+                  {mins && <span class="hm-min">{mins} min</span>}
+                </div>
+                {post.data.description && <p class="hm-snip">{post.data.description}</p>}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</Base>

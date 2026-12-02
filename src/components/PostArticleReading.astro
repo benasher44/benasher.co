@@ -1,0 +1,47 @@
+---
+// Article view in the measured design: same palette, measure and mono meta as
+// the index.
+import '../styles/reading.css';
+import { readMinutes } from '../lib/posts';
+import { formatDotted, laIso } from '../lib/dates';
+import { tagSlug } from '../lib/tags';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const minutes = readMinutes(post.body ?? '');
+const tags = post.data.tags ?? [];
+---
+
+<article class="rd">
+  <p class="rd-meta">
+    <time datetime={laIso(post.data.pubDate)}>{formatDotted(post.data.pubDate)}</time>
+    {minutes && <span>{minutes} min read</span>}
+    {post.data.updated && <span>rev {formatDotted(post.data.updated)}</span>}
+  </p>
+
+  <h1>{post.data.title}</h1>
+
+  {post.data.description && <p class="rd-dek">{post.data.description}</p>}
+
+  <hr class="rd-rule" />
+
+  <div class="rd-body">
+    <slot />
+  </div>
+
+  {
+    tags.length > 0 && (
+      <ul class="rd-tags">
+        {tags.map((tag) => (
+          <li>
+            <a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>

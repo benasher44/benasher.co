@@ -4,19 +4,21 @@
 // fontsource variable packages (content-hashed _astro/ assets).
 import '../styles/pico-trim.scss';
 import '../styles/main.css';
+import '../styles/almanac.css';
 import Seo from '../components/Seo.astro';
+import FooterNav from '../components/FooterNav.astro';
 import { formatShortDate } from '../lib/dates';
-import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME, MASTODON_URL, REPO_URL } from '../lib/site';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 
 // The latin woff2 files the browser actually downloads for this site's
 // content (unicode-range picks exactly these). Fonts are only discovered
 // after the css downloads+parses; preloading starts them in parallel with
 // the css, so real typography lands ~1 RTT sooner on first visits.
 // Content-hashed by vite (same asset the css references — no dupes).
-import interLatinUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import frauncesLatinUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
-import frauncesItalicUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2?url';
-import jetbrainsMonoUrl from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+// These must track almanac.css: Inter, Fraunces and JetBrains Mono were the
+// old design's faces and are no longer set anywhere, so preloading them cost
+// three round trips ahead of the type that does render.
+import displayLatinUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 
 interface Props {
   pageTitle: string;
@@ -24,10 +26,8 @@ interface Props {
   path: string;
   type?: 'website' | 'article';
   pubDate?: Date;
-  /** page renders mono code faces — preload jetbrains-mono latin */
-  preloadMono?: boolean;
-  /** page renders serif-italic blockquotes — preload fraunces italic */
-  preloadSerifItalic?: boolean;
+  /** short pages: make the body a column so the colophon sits at the window bottom */
+  fillBody?: boolean;
 }
 
 const {
@@ -36,8 +36,7 @@ const {
   path,
   type,
   pubDate,
-  preloadMono = false,
-  preloadSerifItalic = false,
+  fillBody = false,
 } = Astro.props;
 
 const nav = [
@@ -53,23 +52,24 @@ const now = new Date(); // build time
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/feed.xml" />
     <meta name="description" content={SITE_DESCRIPTION} />
+    <style is:inline>
+      html,
+      body {
+        overflow-x: clip;
+      }
+    </style>
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfb" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121514" />
     <Seo pageTitle={pageTitle} description={description} path={path} type={type} pubDate={pubDate} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href={interLatinUrl} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href={frauncesLatinUrl} />
-    {
-      preloadSerifItalic && (
-        <link rel="preload" as="font" type="font/woff2" crossorigin href={frauncesItalicUrl} />
-      )
-    }
-    {preloadMono && (
-      <link rel="preload" as="font" type="font/woff2" crossorigin href={jetbrainsMonoUrl} />
-    )}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={displayLatinUrl} />
+
     <script is:inline>
       // set the theme before first paint — no flash.
       // ?theme=light|dark wins (shareable/previewable), then localStorage, then system.
@@ -85,11 +85,11 @@ const now = new Date(); // build time
       }
     </script>
   </head>
-  <body>
+  <body class:list={[fillBody && 'fill']}>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <nav aria-label="Main">
-        <a class="brand" href="/">benasher.co</a>
+        <a class="brand" href="/">benasher<span class="dot">.</span>co</a>
         <div class="nav-links">
           {
             nav.map((item) => (
@@ -122,10 +122,11 @@ const now = new Date(); // build time
       <slot />
     </main>
     <footer>
-      <p>
-        © {now.getFullYear()} <a rel="me" href={MASTODON_URL}>{SITE_AUTHOR}</a> · <a href={REPO_URL}>source</a> · <a href="/feed.xml">rss</a>
-      </p>
-      <p>This site was last updated on {formatShortDate(now)}.</p>
+      <div class="colophon">
+        <p>© {now.getFullYear()} {SITE_AUTHOR}</p>
+        <FooterNav />
+        <p>Site last updated {formatShortDate(now)}.</p>
+      </div>
     </footer>
     <script>
       const btn = document.getElementById('theme-toggle') as HTMLButtonElement;
