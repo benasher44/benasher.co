@@ -4,6 +4,7 @@
 import '../styles/reading.css';
 import { readMinutes } from '../lib/posts';
 import { formatDotted, laIso } from '../lib/dates';
+import { tagSlug } from '../lib/tags';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 
 const { post } = Astro.props;
 const minutes = readMinutes(post.body ?? '');
+const tags = post.data.tags ?? [];
 ---
 
 <article class="rd">
@@ -30,4 +32,16 @@ const minutes = readMinutes(post.body ?? '');
   <div class="rd-body">
     <slot />
   </div>
+
+  {
+    tags.length > 0 && (
+      <ul class="rd-tags">
+        {tags.map((tag) => (
+          <li>
+            <a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 </article>

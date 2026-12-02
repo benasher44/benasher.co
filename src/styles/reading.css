@@ -192,6 +192,47 @@ body.fill > main > .rd {
   flex: 1 0 auto;
 }
 
+/* the tag row is the last thing in the article, so the article's own 5rem
+   bottom padding reads as dead air under a light mono row */
+.rd:has(.rd-tags) {
+  padding-bottom: 3.5rem;
+}
+
+/* the tag row closes the post: no label and no rule — a rule would read as a
+   second footer, and the words "filed under" only narrated what a row of tags
+   already is */
+.rd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-outlier);
+  font-size: 0.6875rem;
+  letter-spacing: 0.01em;
+}
+
+/* the prose list rule sets list-style-type on `li`, which outranks the ul's
+   list-style: none — kill the marker on the item itself */
+.rd-tags li {
+  list-style: none;
+}
+
+.rd-tags a {
+  color: var(--rd-mute);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rd-rule);
+  display: inline-block;
+  padding-block: 0.3rem;
+  min-height: 24px;
+}
+
+.rd-tags a:hover {
+  color: var(--rd-accent);
+  border-bottom-color: var(--rd-accent);
+}
+
 /* the dark theme's `p` rule still paints body copy light; say it here */
 .rd-body p,
 .rd-body li,
