@@ -10,7 +10,7 @@
   --rd-ink-2: oklch(34% 0.008 80);
   --rd-mute: oklch(48% 0.008 80);
   --rd-rule: oklch(86% 0.006 80);
-  --rd-accent: oklch(50% 0.11 45);
+  --rd-accent: var(--accent);
   --rd-measure: 40rem;
   --rd-hair: 1px;
   --rd-gutter: 1.5rem;
@@ -25,7 +25,7 @@ html[data-theme='dark'] {
   --rd-ink-2: oklch(79% 0.005 80);
   --rd-mute: oklch(64% 0.006 80);
   --rd-rule: oklch(31% 0.005 80);
-  --rd-accent: oklch(72% 0.09 55);
+  --rd-accent: var(--accent-dk);
   --rd-code-ground: oklch(26% 0.006 80);
 }
 
@@ -222,7 +222,7 @@ body.fill > main > .rd {
 .rd-tags a {
   color: var(--rd-mute);
   text-decoration: none;
-  border-bottom: 1px solid var(--rd-rule);
+  border-bottom: 1px solid var(--rd-accent);
   display: inline-block;
   padding-block: 0.3rem;
   min-height: 24px;
@@ -259,6 +259,16 @@ body.fill > main > .rd {
   line-height: 1.6;
   letter-spacing: 0.02em;
   color: var(--rd-mute);
+}
+
+/* the date is a post's one solid block of colour: the mark carries the date
+   itself rather than a label invented to hold it. */
+.rd-meta time {
+  display: inline-block;
+  padding: 0.28rem 0.55rem;
+  border-radius: 2px;
+  background: var(--rd-accent);
+  color: var(--rd-ground);
 }
 
 .rd h1 {

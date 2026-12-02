@@ -52,10 +52,10 @@
   --color-muted: oklch(38% 0.016 245);
   --color-rule: oklch(73% 0.013 240);
   --color-rule-2: oklch(32% 0.018 240);
-  --color-accent: oklch(45% 0.18 350);
+  --color-accent: var(--accent);
   --color-accent-2: oklch(37% 0.16 350);
   --color-accent-ink: oklch(97% 0.006 245);
-  --color-focus: oklch(46% 0.19 350);
+  --color-focus: var(--accent);
   --color-sheet: oklch(93.5% 0.008 245);
   --font-display: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-display);
@@ -69,4 +69,64 @@
   --shadow-card: none;
   --tracking-display: -0.02em;
   --display-weight: 600;
+}
+
+/* ——— one accent, drifting ———
+
+   The accent used to be three colours: rust for hover, magenta for selection,
+   caret and focus (left over from the old palette), and teal inside pico.
+   Everything now reads --accent, and the two registered properties below let a
+   single keyframe set walk the palette with no JavaScript. Registration is what
+   makes a custom property interpolable; browsers without @property ignore the
+   animation and keep the initial value, which is the same cobalt a static
+   choice would give them. */
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(48% 0.14 265);
+}
+
+@property --accent-dk {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(74% 0.1 265);
+}
+
+:root {
+  --accent: oklch(48% 0.14 265);
+  --accent-dk: oklch(74% 0.1 265);
+  animation: accent-drift 36s linear infinite;
+}
+
+/* one step per hue; the dark value rides along so the toggle keeps contrast */
+@keyframes accent-drift {
+  0%,
+  100% {
+    --accent: oklch(50% 0.11 45);
+    --accent-dk: oklch(72% 0.09 55);
+  }
+
+  25% {
+    --accent: oklch(48% 0.14 265);
+    --accent-dk: oklch(74% 0.1 265);
+  }
+
+  50% {
+    --accent: oklch(46% 0.09 145);
+    --accent-dk: oklch(70% 0.08 150);
+  }
+
+  75% {
+    --accent: oklch(55% 0.12 80);
+    --accent-dk: oklch(78% 0.1 85);
+  }
+}
+
+/* a colour that never stops moving is a vestibular problem, not a flourish */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    animation: none;
+    --accent: oklch(48% 0.14 265);
+    --accent-dk: oklch(74% 0.1 265);
+  }
 }

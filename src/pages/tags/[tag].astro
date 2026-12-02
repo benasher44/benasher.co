@@ -21,7 +21,7 @@ const slug = Astro.params.tag;
 
 <Base pageTitle={`Posts tagged ${tag}`} path={`/tags/${slug}/`} type="website">
   <div class="hm">
-    <h1 class="hm-say">Posts tagged {tag}.</h1>
+    <h1 class="hm-say">Posts tagged <span class="hm-chip-in">{tag}</span>.</h1>
 
     <ul class="hm-list">
       {
