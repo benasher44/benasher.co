@@ -1,9 +1,7 @@
 ---
 // Article view in the measured design: same palette, measure and mono meta as
-// the index. The dark Almanac treatment lives on in PostArticle.astro for the
-// other pages until they follow.
+// the index.
 import '../styles/reading.css';
-import { MASTODON_URL, REPO_URL } from '../lib/site';
 import { readMinutes } from '../lib/posts';
 import { formatDotted, laIso } from '../lib/dates';
 import type { CollectionEntry } from 'astro:content';
@@ -14,7 +12,6 @@ interface Props {
 
 const { post } = Astro.props;
 const minutes = readMinutes(post.body ?? '');
-const tags = post.data.tags ?? [];
 ---
 
 <article class="rd">
@@ -32,14 +29,5 @@ const tags = post.data.tags ?? [];
 
   <div class="rd-body">
     <slot />
-  </div>
-
-  <div class="rd-foot">
-    <div>filed under {tags.join(' · ')}</div>
-    <div class="links">
-      <a href={MASTODON_URL}>Mastodon</a>
-      <a href={`${REPO_URL}/issues`}>Report an issue</a>
-      <a href={REPO_URL}>Edit on GitHub</a>
-    </div>
   </div>
 </article>

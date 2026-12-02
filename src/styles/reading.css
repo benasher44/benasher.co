@@ -381,38 +381,3 @@ body.fill > main > .rd {
   border-top: var(--rd-hair) solid var(--rd-rule);
   margin: 2.5rem 0;
 }
-
-/* foot */
-.rd-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin-top: 3.5rem;
-  padding-top: 1.1rem;
-  border-top: var(--rd-hair) solid var(--rd-rule);
-  font-family: var(--font-outlier);
-  font-size: 0.6875rem;
-  letter-spacing: 0.01em;
-  color: var(--rd-mute);
-}
-
-.rd-foot a {
-  color: var(--rd-ink-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--rd-rule);
-  display: inline-block;
-  padding-block: 0.3rem;
-  min-height: 24px;
-}
-
-.rd-foot a:hover {
-  color: var(--rd-accent);
-  border-bottom-color: var(--rd-accent);
-}
-
-.rd-foot .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-}
