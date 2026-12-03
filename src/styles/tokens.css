@@ -71,18 +71,40 @@
   --display-weight: 600;
 }
 
-/* ——— one accent, chosen per visit ———
+/* ——— one accent, chosen by the window ———
 
    The accent used to be three colours: rust for hover, magenta for selection,
    caret and focus (left over from the old palette), and teal inside pico.
    Everything now reads --accent, and the four stops below are the same ones
-   the old drift walked through — except a page picks one at load and keeps it.
-   Nothing animates, so no colour moves under a reader's eye mid-sentence.
+   the old drift walked through — except a page picks one from its own width
+   and holds it. Nothing animates and nothing is scripted: the colour is a
+   function of the window, so it changes when the window does and never while
+   a reader is sitting still.
 
-   The picker lives in the head of Base.astro: an inline script sets these two
-   properties before first paint, so the colour is a function of the clock
-   rather than of chance. These declarations are the no-JavaScript fallback. */
+   The light and dark values move together, so the toggle swaps to the paired
+   value of the same hue and contrast holds at every width. */
 :root {
   --accent: oklch(50% 0.11 45);
   --accent-dk: oklch(72% 0.09 55);
+}
+
+@media (min-width: 700px) {
+  :root {
+    --accent: oklch(48% 0.14 265);
+    --accent-dk: oklch(74% 0.1 265);
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --accent: oklch(46% 0.09 145);
+    --accent-dk: oklch(70% 0.08 150);
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --accent: oklch(55% 0.12 80);
+    --accent-dk: oklch(78% 0.1 85);
+  }
 }

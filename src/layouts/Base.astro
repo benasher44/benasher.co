@@ -84,27 +84,6 @@ const now = new Date(); // build time
         document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
     </script>
-
-    <script is:inline>
-      // one accent per visit, picked from the clock rather than at random, so
-      // the colour is stable while a page is open and different when it is
-      // loaded again. Same four stops the old drift walked through.
-      // Bucket: an hour. Use 86_400_000 for a daily colour, 60_000 for minute.
-      (() => {
-        const BUCKET = 3_600_000;
-        const stops = [
-          ['oklch(50% 0.11 45)', 'oklch(72% 0.09 55)'], // rust
-          ['oklch(48% 0.14 265)', 'oklch(74% 0.1 265)'], // cobalt
-          ['oklch(46% 0.09 145)', 'oklch(70% 0.08 150)'], // green
-          ['oklch(55% 0.12 80)', 'oklch(78% 0.1 85)'], // amber
-        ];
-        const bucket = Math.floor(Date.now() / BUCKET);
-        const [light, dark] = stops[bucket % stops.length];
-        const root = document.documentElement.style;
-        root.setProperty('--accent', light);
-        root.setProperty('--accent-dk', dark);
-      })();
-    </script>
   </head>
   <body class:list={[fillBody && 'fill']}>
     <a class="skip" href="#main">Skip to content</a>
