@@ -108,3 +108,15 @@
     --accent-dk: oklch(78% 0.1 85);
   }
 }
+
+/* Phones all sit between 375 and 430px, so width cannot tell them apart and a
+   ladder would leave mobile on one colour forever. Orientation is the input
+   they do have: a landscape phone is ~390px tall, which is what separates it
+   from a desktop window of the same width. Declared last so it wins over the
+   width band a rotated phone would otherwise land in. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --accent: oklch(46% 0.09 145);
+    --accent-dk: oklch(70% 0.08 150);
+  }
+}
