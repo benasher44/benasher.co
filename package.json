@@ -3,6 +3,7 @@
     "dev": "astro dev",
     "build": "astro build && mkdir -p dist/404 && cp dist/404.html dist/404/index.html && rm dist/404.html",
     "preview": "astro preview",
+    "pico": "node scripts/build-pico.mjs",
     "deploy": "node scripts/deploy.mjs",
     "spellcheck": "node scripts/spellcheck.mjs",
     "lint": "oxlint",
@@ -11,7 +12,6 @@
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.0",
-    "@picocss/pico": "^2.1.1",
     "astro": "^7.4.7"
   },
   "devDependencies": {
@@ -22,8 +22,7 @@
     "cspell": "^10.4.0",
     "marked": "^18.1.2",
     "oxfmt": "^0.75.0",
-    "oxlint": "^1.90.0",
-    "sass-embedded": "^1.106.1"
+    "oxlint": "^1.90.0"
   },
   "resolutions": {
     "node-gyp@npm:latest": "patch:node-gyp@npm%3A13.1.0#~/.yarn/patches/node-gyp-npm-13.1.0-f9d5b0b5a3.patch",
