@@ -52,10 +52,10 @@
   --color-muted: oklch(38% 0.016 245);
   --color-rule: oklch(73% 0.013 240);
   --color-rule-2: oklch(32% 0.018 240);
-  --color-accent: oklch(45% 0.18 350);
+  --color-accent: var(--accent);
   --color-accent-2: oklch(37% 0.16 350);
   --color-accent-ink: oklch(97% 0.006 245);
-  --color-focus: oklch(46% 0.19 350);
+  --color-focus: var(--accent);
   --color-sheet: oklch(93.5% 0.008 245);
   --font-display: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-display);
@@ -69,4 +69,54 @@
   --shadow-card: none;
   --tracking-display: -0.02em;
   --display-weight: 600;
+}
+
+/* ——— one accent, chosen by the window ———
+
+   The accent used to be three colours: rust for hover, magenta for selection,
+   caret and focus (left over from the old palette), and teal inside pico.
+   Everything now reads --accent, and the four stops below are the same ones
+   the old drift walked through — except a page picks one from its own width
+   and holds it. Nothing animates and nothing is scripted: the colour is a
+   function of the window, so it changes when the window does and never while
+   a reader is sitting still.
+
+   The light and dark values move together, so the toggle swaps to the paired
+   value of the same hue and contrast holds at every width. */
+:root {
+  --accent: oklch(50% 0.11 45);
+  --accent-dk: oklch(72% 0.09 55);
+}
+
+@media (min-width: 700px) {
+  :root {
+    --accent: oklch(48% 0.14 265);
+    --accent-dk: oklch(74% 0.1 265);
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --accent: oklch(46% 0.09 145);
+    --accent-dk: oklch(70% 0.08 150);
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --accent: oklch(55% 0.12 80);
+    --accent-dk: oklch(78% 0.1 85);
+  }
+}
+
+/* Phones all sit between 375 and 430px, so width cannot tell them apart and a
+   ladder would leave mobile on one colour forever. Orientation is the input
+   they do have: a landscape phone is ~390px tall, which is what separates it
+   from a desktop window of the same width. Declared last so it wins over the
+   width band a rotated phone would otherwise land in. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --accent: oklch(46% 0.09 145);
+    --accent-dk: oklch(70% 0.08 150);
+  }
 }

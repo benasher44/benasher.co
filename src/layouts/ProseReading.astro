@@ -8,6 +8,8 @@ import '../styles/reading.css';
 
 interface Props {
   title?: string;
+  /** heading markup when part of the title is a filled chip, e.g. `About <span class="rd-chip-in">Me</span>` */
+  titleHtml?: string;
   description?: string;
   path: string;
   showTitle?: boolean;
@@ -20,6 +22,7 @@ interface Props {
 // markdown pages hand frontmatter over as `frontmatter`, not as props
 const fm = (Astro.props.frontmatter ?? {}) as Record<string, unknown>;
 const heading = (Astro.props.title ?? (fm.title as string) ?? '') as string;
+const headingHtml = (Astro.props.titleHtml ?? (fm.titleHtml as string) ?? '') as string;
 const showTitle = Astro.props.showTitle ?? (fm.showTitle as boolean) ?? true;
 const meta = (Astro.props.meta ?? (fm.meta as string) ?? '') as string;
 const fill = Astro.props.fill ?? (fm.fill as boolean) ?? false;
@@ -37,7 +40,9 @@ const description = (Astro.props.description ?? (fm.description as string) ?? un
 >
   <article class="rd rd--prose">
     {meta && <p class="rd-meta">{meta}</p>}
-    {showTitle && heading && <h1>{heading}</h1>}
+    {showTitle && heading && headingHtml
+      ? <h1 set:html={headingHtml} />
+      : showTitle && heading && <h1>{heading}</h1>}
     {showTitle && heading && <hr class="rd-rule" />}
     <div class="rd-body">
       <slot />

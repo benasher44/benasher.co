@@ -266,10 +266,10 @@ body > footer a:active {
   --color-muted: oklch(68% 0.012 245);
   --color-rule: oklch(34% 0.014 240);
   --color-rule-2: oklch(58% 0.014 240);
-  --color-accent: oklch(72% 0.15 350);
+  --color-accent: var(--accent-dk);
   --color-accent-2: oklch(80% 0.11 350);
   --color-accent-ink: oklch(16% 0.02 245);
-  --color-focus: oklch(78% 0.16 350);
+  --color-focus: var(--accent-dk);
   --color-sheet: oklch(24% 0.012 245);
 }
 
