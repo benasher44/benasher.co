@@ -1,10 +1,9 @@
 ---
 layout: ../layouts/ProseReading.astro
 title: About
+titleHtml: <span class="rd-chip-in">About</span>
 description: Ben Asher — engineering leader, ten years of mobile development, based in San Francisco.
 ---
-
-## Me
 
 After ten years of mobile development, I now lead engineering teams at Ashby, where we build software for people. I live in San Francisco, and in my spare time I like to make small tools, most recently the SQLite-powered analytics behind this blog and my [personal link shortener](https://bnshr.co).
 
