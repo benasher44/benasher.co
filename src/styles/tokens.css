@@ -71,62 +71,18 @@
   --display-weight: 600;
 }
 
-/* ——— one accent, drifting ———
+/* ——— one accent, chosen per visit ———
 
    The accent used to be three colours: rust for hover, magenta for selection,
    caret and focus (left over from the old palette), and teal inside pico.
-   Everything now reads --accent, and the two registered properties below let a
-   single keyframe set walk the palette with no JavaScript. Registration is what
-   makes a custom property interpolable; browsers without @property ignore the
-   animation and keep the initial value, which is the same cobalt a static
-   choice would give them. */
-@property --accent {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: oklch(48% 0.14 265);
-}
+   Everything now reads --accent, and the four stops below are the same ones
+   the old drift walked through — except a page picks one at load and keeps it.
+   Nothing animates, so no colour moves under a reader's eye mid-sentence.
 
-@property --accent-dk {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: oklch(74% 0.1 265);
-}
-
+   The picker lives in the head of Base.astro: an inline script sets these two
+   properties before first paint, so the colour is a function of the clock
+   rather than of chance. These declarations are the no-JavaScript fallback. */
 :root {
-  --accent: oklch(48% 0.14 265);
-  --accent-dk: oklch(74% 0.1 265);
-  animation: accent-drift 36s linear infinite;
-}
-
-/* one step per hue; the dark value rides along so the toggle keeps contrast */
-@keyframes accent-drift {
-  0%,
-  100% {
-    --accent: oklch(50% 0.11 45);
-    --accent-dk: oklch(72% 0.09 55);
-  }
-
-  25% {
-    --accent: oklch(48% 0.14 265);
-    --accent-dk: oklch(74% 0.1 265);
-  }
-
-  50% {
-    --accent: oklch(46% 0.09 145);
-    --accent-dk: oklch(70% 0.08 150);
-  }
-
-  75% {
-    --accent: oklch(55% 0.12 80);
-    --accent-dk: oklch(78% 0.1 85);
-  }
-}
-
-/* a colour that never stops moving is a vestibular problem, not a flourish */
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    animation: none;
-    --accent: oklch(48% 0.14 265);
-    --accent-dk: oklch(74% 0.1 265);
-  }
+  --accent: oklch(50% 0.11 45);
+  --accent-dk: oklch(72% 0.09 55);
 }
