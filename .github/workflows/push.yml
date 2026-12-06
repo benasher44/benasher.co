@@ -17,7 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # OIDC federation into the benasher-co-deploy role
       deployments: write # the production GitHub deployment record
     steps:
       - name: Checkout repo
@@ -46,15 +45,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/gh-deployment.mjs status --id '${{ steps.deployment.outputs.id }}' --state in_progress
-      - name: Assume the deploy role
-        uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: arn:aws:iam::508021704277:role/benasher-co-deploy
-          aws-region: us-west-2
-      - name: Deploy
-        env:
-          AWS_CF_DISTRIBUTION_ID: E2FTU05IZTIYC9
-        run: corepack yarn deploy
       - name: Mark deployment succeeded
         if: success() && steps.deployment.outputs.id != ''
         env:
