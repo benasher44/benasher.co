@@ -1,0 +1,13 @@
+// The www -> apex redirect Worker.
+//
+// Deploy from the repo root:
+//   corepack yarn wrangler deploy -c workers/www-redirect/wrangler.jsonc
+//
+// workers_dev is off: this Worker is only ever reached through
+// www.benasher.co, which OpenTofu attaches as a custom domain.
+{
+  "name": "benasher-www",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+}

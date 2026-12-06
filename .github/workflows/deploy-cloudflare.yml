@@ -52,3 +52,9 @@ jobs:
           # Not a secret: it is committed in ~/Code/infrastructure as well.
           CLOUDFLARE_ACCOUNT_ID: 0a3d98335794b0a7e723fbaee29bf39d
         run: corepack yarn deploy:cf
+      - name: Deploy www redirect
+        if: steps.creds.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 0a3d98335794b0a7e723fbaee29bf39d
+        run: corepack yarn wrangler deploy -c workers/www-redirect/wrangler.jsonc
