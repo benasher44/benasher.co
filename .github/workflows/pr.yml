@@ -20,7 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # OIDC federation into the benasher-co-previews role
       pull-requests: write # the spellcheck gate's + preview's PR comments
       deployments: write # the preview GitHub deployment record
     steps:
@@ -60,22 +59,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/gh-deployment.mjs status --id '${{ steps.deployment.outputs.id }}' --state in_progress
-      - name: Assume the previews deploy role
-        uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: arn:aws:iam::508021704277:role/benasher-co-previews
-          aws-region: us-west-2
       - name: Deploy preview
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           COMMIT_SHA: ${{ github.event.pull_request.head.sha }} # GITHUB_SHA is the merge ref in PR runs
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 0a3d98335794b0a7e723fbaee29bf39d
         run: node scripts/deploy-preview.mjs deploy
       - name: Mark deployment succeeded
         if: success() && steps.deployment.outputs.id != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/gh-deployment.mjs status --id '${{ steps.deployment.outputs.id }}' --state success --environment-url 'https://pr-${{ github.event.pull_request.number }}.previews.benasher.co/'
+        run: node scripts/gh-deployment.mjs status --id '${{ steps.deployment.outputs.id }}' --state success --environment-url 'https://benasher-co-pr-${{ github.event.pull_request.number }}.benasher44.workers.dev/'
       - name: Mark deployment failed
         if: failure() && steps.deployment.outputs.id != ''
         env:
@@ -87,7 +83,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # OIDC federation into the benasher-co-previews role
       pull-requests: write # the preview PR comment
       deployments: write # remove the PR's preview deployment records
     steps:
@@ -101,15 +96,12 @@ jobs:
           ref: '${{ github.event.pull_request.merge_commit_sha || github.event.pull_request.head.sha }}'
       - name: Setup Node + install deps
         uses: ./.github/actions/setup-deps
-      - name: Assume the previews deploy role
-        uses: aws-actions/configure-aws-credentials@v6
-        with:
-          role-to-assume: arn:aws:iam::508021704277:role/benasher-co-previews
-          aws-region: us-west-2
       - name: Remove preview
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 0a3d98335794b0a7e723fbaee29bf39d
         run: node scripts/deploy-preview.mjs remove
       - name: Remove preview deployment records
         if: always()
