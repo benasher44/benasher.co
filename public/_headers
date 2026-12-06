@@ -1,0 +1,19 @@
+# Response headers for the static site.
+#
+# Workers sends `Cache-Control: public, max-age=0, must-revalidate` plus an
+# ETag on every asset by default, which is exactly what the CloudFront
+# viewer-response function added to HTML — so HTML needs no rule. The
+# security headers below were previously applied by the CloudFront
+# response-headers policy and would otherwise be lost in the move.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-XSS-Protection: 1; mode=block
+  Strict-Transport-Security: max-age=31536000
+
+# Build output under /_astro/ is content-hashed, so it can be cached
+# forever. Overrides the default must-revalidate for these files only.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,54 @@
+name: Deploy (Cloudflare)
+
+# Transitional: while the AWS stack still serves benasher.co, this deploys the
+# same build to Workers Static Assets so the two can be compared and DNS can be
+# cut over. Once the cutover is done, delete the deploy job in push.yml and
+# fold this into it.
+#
+# Skipped (with a notice) until CLOUDFLARE_API_TOKEN exists as a repository
+# secret, so merging this before the token is provisioned cannot fail main.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for Cloudflare credentials
+        id: creds
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set — skipping the Cloudflare deploy."
+          fi
+      - name: Checkout repo
+        if: steps.creds.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+      - name: Setup Node + install deps
+        if: steps.creds.outputs.enabled == 'true'
+        uses: ./.github/actions/setup-deps
+      - name: Build
+        if: steps.creds.outputs.enabled == 'true'
+        run: corepack yarn build
+      - name: Deploy
+        if: steps.creds.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # Not a secret: it is committed in ~/Code/infrastructure as well.
+          CLOUDFLARE_ACCOUNT_ID: 0a3d98335794b0a7e723fbaee29bf39d
+        run: corepack yarn deploy:cf

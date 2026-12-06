@@ -1,0 +1,28 @@
+// Cloudflare Workers Static Assets.
+//
+// The site is a prebuilt static directory: `yarn build` writes dist/, and
+// `wrangler deploy` uploads it as an assets-only Worker. There is no Worker
+// script, so every request is served straight from the edge and does not
+// invoke any code (static asset requests are free and unmetered).
+//
+// Routing:
+//   html_handling       "auto-trailing-slash" — /about/ serves
+//                       about/index.html, and /about 307s to /about/.
+//                       CloudFront's index-rewrite function served both.
+//   not_found_handling  "404-page" — an unmatched path serves dist/404.html
+//                       with a 404 status. This is the replacement for the
+//                       distribution's 403/404 -> /404/index.html mapping.
+//
+// Custom domains (benasher.co, www) are owned by OpenTofu in
+// ~/Code/infrastructure/cloudflare, the same way bnshr.co and
+// benasher.chat are — not by `routes` here. Do not add them to this file.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "benasher-co",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

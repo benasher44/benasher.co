@@ -35,12 +35,18 @@ export const CONTENT_TYPES = {
   '.webmanifest': 'application/manifest+json',
 };
 
+// Cloudflare reads these at upload time and never serves them. They land in
+// dist/ because they are authored in public/, but they are deploy
+// configuration, not site content: uploading them to S3 would publish the
+// rules and, before this guard, abort the sync on an unmapped extension.
+const CLOUDFLARE_CONTROL_FILES = new Set(['_headers', '_redirects']);
+
 export function* enumerateSiteFiles(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) {
       yield* enumerateSiteFiles(path);
-    } else {
+    } else if (!CLOUDFLARE_CONTROL_FILES.has(entry.name)) {
       yield path;
     }
   }
