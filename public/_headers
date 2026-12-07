@@ -5,13 +5,19 @@
 # viewer-response function added to HTML — so HTML needs no rule. The
 # security headers below were previously applied by the CloudFront
 # response-headers policy and would otherwise be lost in the move.
+#
+# Strict-Transport-Security is NOT set here: it lives at the Cloudflare zone
+# (security_header), where the edge covers every subdomain — stats, icons, www.
+# A second copy from the origin would shadow that with a weaker value (no
+# includeSubDomains).
+#
+# X-XSS-Protection is deliberately absent: it is deprecated, and `1; mode=block`
+# can introduce vulnerabilities in older browsers.
 
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
-  X-XSS-Protection: 1; mode=block
-  Strict-Transport-Security: max-age=31536000
 
 # Build output under /_astro/ is content-hashed, so it can be cached
 # forever. Overrides the default must-revalidate for these files only.
