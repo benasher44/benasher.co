@@ -1,12 +1,17 @@
 name: Deploy (Cloudflare)
 
-# Transitional: while the AWS stack still serves benasher.co, this deploys the
-# same build to Workers Static Assets so the two can be compared and DNS can be
-# cut over. Once the cutover is done, delete the deploy job in push.yml and
-# fold this into it.
+# Production deploy: build once, publish the deployment record, ship the Worker
+# and the www redirect.
+#
+# This used to be two workflows on every push to main — push.yml built and
+# recorded a production deployment without deploying anything, while this one
+# deployed without recording it. Two builds per push, and a green "production"
+# record next to a deploy that may have failed. One workflow, one build, one
+# record that reflects what actually shipped.
 #
 # Skipped (with a notice) until CLOUDFLARE_API_TOKEN exists as a repository
-# secret, so merging this before the token is provisioned cannot fail main.
+# secret, so a missing token cannot fail main — and no deployment record is
+# opened for a run that deploys nothing.
 
 on:
   push:
@@ -24,6 +29,9 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write # the production GitHub deployment record
     steps:
       - name: Check for Cloudflare credentials
         id: creds
@@ -34,7 +42,7 @@ jobs:
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::CLOUDFLARE_API_TOKEN is not set — skipping the Cloudflare deploy."
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set — skipping the deploy."
           fi
       - name: Checkout repo
         if: steps.creds.outputs.enabled == 'true'
@@ -45,6 +53,27 @@ jobs:
       - name: Build
         if: steps.creds.outputs.enabled == 'true'
         run: corepack yarn build
+      # the deployment record is metadata; the deploy is the product — a
+      # record hiccup must not block prod, hence continue-on-error here and
+      # the id guards on every later step
+      - name: Open production deployment
+        id: deployment
+        if: steps.creds.outputs.enabled == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          id="$(node scripts/gh-deployment.mjs create \
+            --environment production \
+            --ref '${{ github.sha }}' \
+            --production)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Mark deployment in progress
+        if: steps.deployment.outputs.id != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/gh-deployment.mjs status --id '${{ steps.deployment.outputs.id }}' --state in_progress
       - name: Deploy
         if: steps.creds.outputs.enabled == 'true'
         env:
@@ -58,3 +87,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 0a3d98335794b0a7e723fbaee29bf39d
         run: corepack yarn wrangler deploy -c workers/www-redirect/wrangler.jsonc
+      - name: Mark deployment succeeded
+        if: success() && steps.deployment.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/gh-deployment.mjs status --id '${{ steps.deployment.outputs.id }}' --state success --environment-url 'https://benasher.co/'
+      - name: Mark deployment failed
+        if: failure() && steps.deployment.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/gh-deployment.mjs status --id '${{ steps.deployment.outputs.id }}' --state failure
