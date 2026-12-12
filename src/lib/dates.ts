@@ -59,11 +59,6 @@ export function formatIndexDate(date: Date): string {
   return `${MONTHS[month].toLowerCase()} ${String(day).padStart(2, '0')}`;
 }
 
-// Year in site-local time — the homepage groups its index by this.
-export function laYear(date: Date): number {
-  return laParts(date).year;
-}
-
 // Liquid "%b %e, %Y" (footer "last updated"): "Sep 28, 2026"
 export function formatShortDate(date: Date): string {
   // laParts, not getMonth/getDate: those read the build machine's timezone,
